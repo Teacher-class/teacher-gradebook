@@ -1,0 +1,3950 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>دفتر نمره معلم | سامانه مدیریت کلاس</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+  <style>
+    :root {
+      --primary: #4F46E5;
+      --primary-hover: #4338CA;
+      --primary-soft: #EEF2FF;
+      --primary-border: #C7D2FE;
+      --primary-text: #3730A3;
+
+      --bg-page: #F9FAFB;
+      --surface: #FFFFFF;
+      --surface-muted: #F3F4F6;
+      --border: #E5E7EB;
+      --border-strong: #D1D5DB;
+
+      --text-main: #111827;
+      --text-secondary: #4B5563;
+      --text-muted: #6B7280;
+
+      /* رنگ‌های ملایم دسته‌بندی ستون‌ها */
+      --cat-session: #0284C7;
+      --cat-session-bg: #F0F9FF;
+      --cat-activity: #D97706;
+      --cat-activity-bg: #FFFBEB;
+      --cat-exam: #7C3AED;
+      --cat-exam-bg: #F5F3FF;
+      --cat-index: #059669;
+      --cat-index-bg: #ECFDF5;
+
+      --danger: #DC2626;
+      --danger-soft: #FEF2F2;
+      --success: #059669;
+      --success-soft: #ECFDF5;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+
+      --sidebar-w: 250px;
+      --bottom-nav-h: 64px;
+      --radius-lg: 16px;
+      --radius-md: 11px;
+      --radius-sm: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.7;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden { display: none !important; }
+    .ltr { direction: ltr; display: inline-block; }
+
+    /* دکمه‌ها */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-full { width: 100%; padding: 12px; font-size: 14.5px; }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      border: 1px solid var(--primary-border);
+    }
+    .btn-soft:hover { background: #E0E7FF; }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-outline:hover { background: var(--surface-muted); color: var(--text-main); }
+
+    .btn-success { background: var(--success-soft); color: #065F46; border: 1px solid #A7F3D0; }
+    .btn-success:hover { background: #D1FAE5; }
+
+    .btn-warning { background: var(--amber-soft); color: #92400E; border: 1px solid #FDE68A; }
+    .btn-warning:hover { background: #FEF3C7; }
+
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid #FECACA; }
+    .btn-danger:hover { background: #FEE2E2; }
+
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
+
+    /* فرم‌ها */
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 12.5px; font-weight: 600; color: var(--text-secondary); margin-bottom: 5px; }
+
+    input[type="text"], input[type="email"], input[type="password"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 14px;
+      background: var(--surface);
+      color: var(--text-main);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.13);
+    }
+
+    /* کارت‌ها و نشان‌ها */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: 0 1px 2px rgba(17, 24, 39, 0.03);
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .badge-indigo { background: var(--primary-soft); color: var(--primary-text); }
+    .badge-green { background: #DCFCE7; color: #166534; }
+    .badge-red { background: #FEE2E2; color: #991B1B; }
+    .badge-amber { background: #FEF3C7; color: #92400E; }
+    .badge-blue { background: #E0F2FE; color: #075985; }
+    .badge-purple { background: #EDE9FE; color: #5B21B6; }
+
+    /* نشان‌های ۴ سطح ارزشیابی توصیفی ابتدایی */
+    .badge-desc-4 { background: #DCFCE7; color: #166534; border: 1px solid #BBF7D0; }
+    .badge-desc-3 { background: #DBEAFE; color: #1E40AF; border: 1px solid #BFDBFE; }
+    .badge-desc-2 { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+    .badge-desc-1 { background: #FEE2E2; color: #991B1B; border: 1px solid #FECACA; }
+
+    .alert-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .alert-info { background: var(--primary-soft); border: 1px solid var(--primary-border); color: var(--primary-text); }
+    .alert-warn { background: var(--amber-soft); border: 1px solid #FDE68A; color: #92400E; }
+    .alert-danger { background: var(--danger-soft); border: 1px solid #FECACA; color: #991B1B; }
+
+    .flex-between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .flex-gap { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 768px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    /* صفحه ورود و صفحات عمومی */
+    .auth-shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 22px;
+      box-shadow: 0 10px 30px rgba(17, 24, 39, 0.05);
+    }
+    .auth-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+    }
+
+    /* چیدمان اصلی برنامه (سایدبار دسکتاپ + نوار پایین موبایل) */
+    .app-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 14px;
+      z-index: 40;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 16px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+    .nav-item {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 600;
+      gap: 10px;
+    }
+    .nav-item:hover { background: var(--surface-muted); color: var(--text-main); }
+    .nav-item.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: auto;
+    }
+
+    .workspace-main {
+      flex: 1;
+      margin-right: var(--sidebar-w);
+      padding: 22px 20px 36px;
+      max-width: calc(100vw - var(--sidebar-w));
+    }
+    .workspace-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* هدر موبایل و نوار ناوبری پایین صفحه */
+    .mobile-topbar {
+      display: none;
+    }
+    .bottom-nav {
+      display: none;
+    }
+
+    @media (max-width: 820px) {
+      .sidebar { display: none; }
+      .mobile-topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 35;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+        padding: 10px 14px;
+      }
+      .workspace-main {
+        margin-right: 0;
+        max-width: 100vw;
+        padding: 14px 12px calc(var(--bottom-nav-h) + 24px);
+      }
+      .bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: var(--bottom-nav-h);
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        z-index: 45;
+        padding: 4px 2px;
+        box-shadow: 0 -2px 12px rgba(17, 24, 39, 0.05);
+      }
+      .bottom-nav-btn {
+        flex-direction: column;
+        gap: 3px;
+        padding: 4px 2px;
+        border-radius: 10px;
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 10.5px;
+        font-weight: 600;
+      }
+      .bottom-nav-btn.active {
+        color: var(--primary);
+        background: var(--primary-soft);
+      }
+    }
+
+    /* کارت‌های کلاس در داشبورد */
+    .classes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+    }
+    .class-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      position: relative;
+    }
+    .class-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.08);
+      transform: translateY(-1px);
+    }
+
+    /* ماتریس دفتر نمره - بدون تداخل با نام دانش‌آموز در موبایل */
+    .matrix-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #FFFFFF;
+      position: relative;
+    }
+    .gb-table {
+      width: max-content;
+      min-width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13px;
+    }
+    .gb-table th, .gb-table td {
+      border-bottom: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      padding: 9px 10px;
+      text-align: center;
+      vertical-align: middle;
+      background: #FFFFFF;
+    }
+    .gb-table th:last-child, .gb-table td:last-child { border-left: none; }
+    .gb-table tr:last-child td { border-bottom: none; }
+
+    /* ستون ثابت نام دانش‌آموز با پس‌زمینه کاملاً مات */
+    .col-sticky-name {
+      position: sticky;
+      right: 0;
+      z-index: 6;
+      background: #FFFFFF !important;
+      text-align: right !important;
+      min-width: 132px;
+      max-width: 175px;
+      font-weight: 700;
+      box-shadow: -4px 0 10px rgba(17, 24, 39, 0.05);
+    }
+    th.col-sticky-name {
+      z-index: 12;
+      background: #F9FAFB !important;
+    }
+
+    .gb-th-cell {
+      min-width: 108px;
+      max-width: 140px;
+      background: #FAFAFA !important;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .gb-th-cell:hover { background: #F3F4F6 !important; }
+    .th-cat-session { border-top: 3px solid var(--cat-session) !important; background: var(--cat-session-bg) !important; }
+    .th-cat-activity { border-top: 3px solid var(--cat-activity) !important; background: var(--cat-activity-bg) !important; }
+    .th-cat-exam { border-top: 3px solid var(--cat-exam) !important; background: var(--cat-exam-bg) !important; }
+    .th-cat-index { border-top: 3px solid var(--cat-index) !important; background: var(--cat-index-bg) !important; cursor: default; }
+
+    .gb-td-cell {
+      cursor: pointer;
+      min-width: 108px;
+      transition: background 0.12s;
+    }
+    .gb-td-cell:hover { background: #F8FAFC !important; }
+    .gb-td-index {
+      background: #FAFFFE !important;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .att-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .att-present { background: #DCFCE7; color: #166534; }
+    .att-absent { background: #FEE2E2; color: #991B1B; }
+    .att-late { background: #FEF3C7; color: #92400E; }
+    .att-excused { background: #E0F2FE; color: #075985; }
+
+    .score-low { color: var(--danger); font-weight: 800; }
+    .score-ok { color: var(--text-main); font-weight: 700; }
+
+    /* سوئیچ کشویی */
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      background: var(--surface);
+    }
+    .switch-wrap { position: relative; width: 42px; height: 23px; flex-shrink: 0; }
+    .switch-wrap input { opacity: 0; width: 0; height: 0; }
+    .switch-slider {
+      position: absolute;
+      inset: 0;
+      background: #D1D5DB;
+      border-radius: 99px;
+      transition: 0.2s;
+    }
+    .switch-slider::before {
+      content: "";
+      position: absolute;
+      height: 17px;
+      width: 17px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    .switch-wrap input:checked + .switch-slider { background: var(--primary); }
+    .switch-wrap input:checked + .switch-slider::before { transform: translateX(19px); }
+
+    /* مودال (مرکزی در دسکتاپ و Bottom Sheet کشویی در موبایل) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      backdrop-filter: blur(2px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: var(--surface);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(17, 24, 39, 0.25);
+    }
+    @media (max-width: 640px) {
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .modal-box {
+        max-width: 100%;
+        border-radius: 22px 22px 0 0;
+        max-height: 90vh;
+        padding: 18px 16px 26px;
+      }
+    }
+
+    /* دکمه‌های انتخاب سطح توصیفی ابتدایی */
+    .desc-choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .desc-choice-btn {
+      padding: 12px 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .desc-choice-btn.selected-4 { background: #DCFCE7; border-color: #16A34A; color: #166534; }
+    .desc-choice-btn.selected-3 { background: #DBEAFE; border-color: #2563EB; color: #1E40AF; }
+    .desc-choice-btn.selected-2 { background: #FEF3C7; border-color: #D97706; color: #92400E; }
+    .desc-choice-btn.selected-1 { background: #FEE2E2; border-color: #DC2626; color: #991B1B; }
+
+    /* کارت‌های آمار فشرده */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 680px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .kpi-val { font-size: 19px; font-weight: 800; color: var(--primary); }
+    .kpi-lbl { font-size: 11.5px; color: var(--text-muted); }
+
+    .svg-icon { width: 18px; height: 18px; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+<script>
+  // تنظیمات پروژه دوم Supabase (مخصوص دفتر نمره معلم)
+  const SUPABASE_URL = "https://ihplkxxhrqwunomyxrfy.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_4aCWKDiPjQPwSvyCifw2Aw_R0Iswj6F";
+</script>
+
+  <!-- ==================== 1. صفحه عمومی حضور و غیاب دانش‌آموز (?attend=...) ==================== -->
+  <section id="public-attend-section" class="auth-shell hidden">
+    <div class="auth-card" style="max-width:460px;">
+      <div class="auth-logo">
+        <svg class="svg-icon" style="width:26px;height:26px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      </div>
+      <h2 style="text-align:center; font-size:18px; margin-bottom:4px;">ثبت حضور و غیاب آنلاین</h2>
+      <div id="pub-att-subtitle" style="text-align:center; font-size:13px; color:var(--text-muted); margin-bottom:16px;">در حال بررسی لینک جلسه...</div>
+
+      <div id="pub-att-status-box"></div>
+
+      <div id="pub-att-form" class="hidden">
+        <div class="field">
+          <label>نام خود را از لیست کلاس انتخاب کنید</label>
+          <select id="pub-att-student-select"></select>
+        </div>
+        <button type="button" onclick="submitPublicAttendance()" id="btn-pub-att-submit" class="btn-primary btn-full">ثبت حضور من در این جلسه</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. صفحه عمومی پروفایل دانش‌آموز (?portal=...) ==================== -->
+  <section id="public-portal-section" class="hidden" style="padding:18px 14px 40px;">
+    <div style="max-width:860px; margin:0 auto;">
+      <div id="pub-portal-login-card" class="auth-card" style="margin:24px auto;">
+        <div class="auth-logo">
+          <svg class="svg-icon" style="width:26px;height:26px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <h2 style="text-align:center; font-size:18px; margin-bottom:4px;">پروفایل و کارنامه دانش‌آموز</h2>
+        <p style="text-align:center; font-size:12.5px; color:var(--text-muted); margin-bottom:16px;">کد کلاس، نام و کد اختصاصی ۵ رقمی خود را وارد کنید</p>
+
+        <div class="field">
+          <label>کد کلاس (دریافتی از معلم)</label>
+          <input type="text" id="portal-class-code" class="ltr" style="text-align:center;" placeholder="مثلاً: a1b2c3d4" />
+        </div>
+        <div class="field">
+          <label>نام و نام خانوادگی</label>
+          <input type="text" id="portal-stu-name" placeholder="مثلاً: سارا محمدی" />
+        </div>
+        <div class="field">
+          <label>کد اختصاصی ۵ رقمی دانش‌آموز</label>
+          <input type="text" id="portal-stu-code" class="ltr" style="text-align:center;" placeholder="مثلاً: 48291" onkeydown="if(event.key==='Enter') loadPublicStudentPortal()" />
+        </div>
+        <button type="button" onclick="loadPublicStudentPortal()" id="btn-load-portal" class="btn-primary btn-full">مشاهده پروفایل و نمرات من</button>
+        <div style="text-align:center; margin-top:14px;">
+          <button type="button" onclick="exitPublicPortalToAuth()" class="btn-outline btn-sm">بازگشت به صفحه ورود معلمان</button>
+        </div>
+      </div>
+
+      <div id="pub-portal-dashboard" class="hidden">
+        <div class="card flex-between">
+          <div>
+            <div class="flex-gap">
+              <strong id="pp-stu-name" style="font-size:16px;"></strong>
+              <span id="pp-stu-code" class="badge badge-indigo ltr"></span>
+            </div>
+            <div id="pp-class-info" style="font-size:12.5px; color:var(--text-muted); margin-top:3px;"></div>
+          </div>
+          <div class="flex-gap">
+            <button type="button" onclick="loadPublicStudentPortal()" class="btn-outline btn-sm">↻ بروزرسانی</button>
+            <button type="button" onclick="resetPublicPortalForm()" class="btn-outline btn-sm">خروج</button>
+          </div>
+        </div>
+        <div id="pub-portal-content"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. صفحه ورود و ثبت‌نام معلم ==================== -->
+  <section id="auth-section" class="auth-shell">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <svg class="svg-icon" style="width:26px;height:26px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <h1 style="text-align:center; font-size:19px; font-weight:800; margin-bottom:2px;">دفتر نمره معلم</h1>
+      <p id="auth-subtitle" style="text-align:center; font-size:13px; color:var(--text-muted); margin-bottom:18px;">ورود به حساب کاربری</p>
+
+      <div id="auth-alert" class="alert-box alert-danger hidden"></div>
+
+      <!-- فرم ورود -->
+      <div id="form-login">
+        <div class="field">
+          <label>ایمیل</label>
+          <input type="email" id="login-email" class="ltr" placeholder="name@example.com" />
+        </div>
+        <div class="field">
+          <label>رمز عبور</label>
+          <input type="password" id="login-password" class="ltr" placeholder="••••••••" onkeydown="if(event.key==='Enter') handleAuthLogin()" />
+        </div>
+        <button type="button" onclick="handleAuthLogin()" id="btn-auth-login" class="btn-primary btn-full">ورود به سامانه</button>
+
+        <div class="flex-between" style="margin-top:14px; font-size:12.5px;">
+          <button type="button" onclick="switchAuthForm('register')" style="background:none; color:var(--primary); padding:2px;">← ساخت حساب جدید</button>
+          <button type="button" onclick="switchAuthForm('forgot')" style="background:none; color:var(--text-muted); padding:2px;">فراموشی رمز عبور</button>
+        </div>
+      </div>
+
+      <!-- فرم ثبت‌نام -->
+      <div id="form-register" class="hidden">
+        <div class="field">
+          <label>نام و نام خانوادگی</label>
+          <input type="text" id="reg-name" placeholder="مثلاً: آرین محمدی" />
+        </div>
+        <div class="field">
+          <label>مقطع تدریس اصلی</label>
+          <select id="reg-level">
+            <option value="secondary">متوسطه اول و دوم (ارزشیابی کمی و عددی)</option>
+            <option value="elementary">دوره ابتدایی (ارزشیابی توصیفی ۴ سطحی)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>ایمیل</label>
+          <input type="email" id="reg-email" class="ltr" placeholder="name@example.com" />
+        </div>
+        <div class="field">
+          <label>رمز عبور (حداقل 6 کاراکتر)</label>
+          <input type="password" id="reg-password" class="ltr" placeholder="••••••" />
+        </div>
+        <div class="field">
+          <label>تکرار رمز عبور</label>
+          <input type="password" id="reg-password2" class="ltr" placeholder="••••••" />
+        </div>
+        <button type="button" onclick="handleAuthRegister()" id="btn-auth-reg" class="btn-primary btn-full">ساخت حساب معلم</button>
+        <div style="text-align:center; margin-top:12px;">
+          <button type="button" onclick="switchAuthForm('login')" style="background:none; color:var(--primary); font-size:12.5px;">قبلاً حساب دارید؟ وارد شوید</button>
+        </div>
+      </div>
+
+      <!-- فرم بازیابی رمز -->
+      <div id="form-forgot" class="hidden">
+        <div class="field">
+          <label>ایمیل حساب کاربری خود را وارد کنید</label>
+          <input type="email" id="forgot-email" class="ltr" placeholder="name@example.com" />
+        </div>
+        <button type="button" onclick="handleAuthForgot()" id="btn-auth-forgot" class="btn-primary btn-full">ارسال لینک بازیابی رمز</button>
+        <div style="text-align:center; margin-top:12px;">
+          <button type="button" onclick="switchAuthForm('login')" style="background:none; color:var(--primary); font-size:12.5px;">بازگشت به ورود</button>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid var(--border); margin-top:18px; padding-top:12px; text-align:center;">
+        <button type="button" onclick="openPublicPortalFromLogin()" class="btn-soft btn-sm" style="width:100%;">ورود دانش‌آموزان (مشاهده پروفایل و کارنامه)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. محیط کار معلم ==================== -->
+  <section id="teacher-app-section" class="app-layout hidden">
+    <!-- سایدبار دسکتاپ -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-icon">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div>
+          <div style="font-weight:800; font-size:14.5px;">دفتر نمره معلم</div>
+          <div style="font-size:11px; color:var(--text-muted);">سامانه مدیریت کلاس</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button type="button" onclick="switchTeacherView('dashboard')" id="snav-dashboard" class="nav-item active">داشبورد</button>
+        <button type="button" onclick="switchTeacherView('gradebook')" id="snav-gradebook" class="nav-item">دفتر نمره</button>
+        <button type="button" onclick="switchTeacherView('profile')" id="snav-profile" class="nav-item">پروفایل دانش‌آموز</button>
+        <button type="button" onclick="switchTeacherView('report')" id="snav-report" class="nav-item">گزارش کلاس</button>
+        <button type="button" onclick="switchTeacherView('settings')" id="snav-settings" class="nav-item">تنظیمات</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="btn-go-admin-sidebar" onclick="switchWorkspaceMode('admin')" class="btn-soft btn-sm hidden" style="width:100%; margin-bottom:8px;">پنل مدیریت کل</button>
+        <div style="background:var(--surface-muted); border-radius:11px; padding:9px 11px; margin-bottom:8px;">
+          <div id="sb-teacher-name" style="font-weight:700; font-size:13px;"></div>
+          <div id="sb-active-class" style="font-size:11px; color:var(--primary-text); margin-top:2px;">کلاس فعال: —</div>
+        </div>
+        <button type="button" onclick="handleLogout()" class="btn-outline btn-sm" style="width:100%;">خروج از حساب</button>
+      </div>
+    </aside>
+
+    <!-- هدر موبایل -->
+    <div class="mobile-topbar">
+      <div class="flex-gap">
+        <strong style="font-size:14px;">دفتر نمره</strong>
+        <span id="mob-active-class-pill" class="badge badge-indigo">کلاس: —</span>
+      </div>
+      <div class="flex-gap">
+        <button type="button" id="btn-go-admin-mob" onclick="switchWorkspaceMode('admin')" class="btn-soft btn-sm hidden">مدیریت کل</button>
+        <button type="button" onclick="handleLogout()" class="btn-outline btn-sm">خروج</button>
+      </div>
+    </div>
+
+    <!-- محتوای اصلی معلم -->
+    <main class="workspace-main">
+      <div class="workspace-inner">
+        <div id="teacher-suspended-banner" class="alert-box alert-danger hidden"></div>
+        <div id="teacher-announcements-box"></div>
+
+        <!-- تب 1: داشبورد -->
+        <div id="tview-dashboard">
+          <div class="flex-between" style="margin-bottom:14px;">
+            <div>
+              <h2 style="font-size:18px; font-weight:800;">داشبورد کلاس‌ها</h2>
+              <p style="font-size:12.5px; color:var(--text-muted);">کلاس خود را انتخاب کنید تا وارد دفتر نمره شوید</p>
+            </div>
+            <button type="button" onclick="openCreateClassModal()" class="btn-primary">+ کلاس جدید</button>
+          </div>
+
+          <div id="teacher-plan-quota-bar" class="card" style="padding:12px 16px; background:var(--primary-soft); border-color:var(--primary-border);"></div>
+
+          <div id="dashboard-classes-grid" class="classes-grid"></div>
+        </div>
+
+        <!-- تب 2: ماتریس دفتر نمره -->
+        <div id="tview-gradebook" class="hidden">
+          <div class="card" style="padding:14px 16px;">
+            <div class="flex-between" style="margin-bottom:10px;">
+              <div>
+                <div class="flex-gap">
+                  <h2 id="gb-class-title" style="font-size:17px; font-weight:800;">دفتر نمره</h2>
+                  <span id="gb-class-level-badge" class="badge badge-indigo"></span>
+                </div>
+                <div id="gb-class-sub" style="font-size:12px; color:var(--text-muted);"></div>
+              </div>
+              <div class="flex-gap">
+                <button type="button" onclick="openAddEvalModal()" class="btn-primary btn-sm">+ افزودن ستون ارزیابی</button>
+                <button type="button" onclick="openSessionsModal()" class="btn-outline btn-sm">مدیریت جلسات</button>
+                <button type="button" onclick="openStudentsModal()" class="btn-outline btn-sm">مدیریت دانش‌آموزان</button>
+                <button type="button" onclick="openPortalControlModal()" class="btn-soft btn-sm">پروفایل دانش‌آموزان</button>
+              </div>
+            </div>
+
+            <!-- نوار فیلتر جمع‌وجور و بازشونده -->
+            <div style="border-top:1px solid var(--border); padding-top:10px;">
+              <div class="flex-between">
+                <button type="button" onclick="toggleGbFiltersBox()" id="btn-toggle-gb-filters" class="btn-outline btn-sm">فیلترها و نمایش ستون‌ها ▾</button>
+                <span id="gb-matrix-stats-hint" style="font-size:11.5px; color:var(--text-muted);"></span>
+              </div>
+
+              <div id="gb-filters-panel" class="hidden" style="margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
+                <div class="grid-3" style="margin-bottom:10px;">
+                  <div>
+                    <label>جستجوی دانش‌آموز</label>
+                    <input type="text" id="gb-filter-search" placeholder="نام دانش‌آموز..." oninput="renderGradebookMatrix()" />
+                  </div>
+                  <div id="gb-filter-score-wrap">
+                    <label>نمره کمتر از (در هر ستون)</label>
+                    <input type="number" id="gb-filter-below" placeholder="مثلاً: 10" oninput="renderGradebookMatrix()" />
+                  </div>
+                  <div style="display:flex; align-items:flex-end;">
+                    <label style="display:flex; align-items:center; gap:7px; margin:0; padding:9px 12px; border:1px solid var(--border-strong); border-radius:11px; width:100%; cursor:pointer;">
+                      <input type="checkbox" id="gb-filter-absents" onchange="renderGradebookMatrix()" style="width:16px; height:16px; accent-color:var(--primary);" />
+                      <span>فقط دارای غیبت</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="flex-gap" style="font-size:12px;">
+                  <span style="font-weight:700; color:var(--text-secondary);">نمایش ستون‌ها:</span>
+                  <button type="button" id="tog-col-session" onclick="toggleColumnGroup('session')" class="btn-sm" style="background:var(--cat-session-bg); color:var(--cat-session); border:1px solid #BAE6FD;">جلسات / پرسش کلاسی</button>
+                  <button type="button" id="tog-col-activity" onclick="toggleColumnGroup('activity')" class="btn-sm" style="background:var(--cat-activity-bg); color:var(--cat-activity); border:1px solid #FDE68A;">فعالیت / تکلیف</button>
+                  <button type="button" id="tog-col-exam" onclick="toggleColumnGroup('exam')" class="btn-sm" style="background:var(--cat-exam-bg); color:var(--cat-exam); border:1px solid #DDD6FE;">آزمون‌ها</button>
+                  <button type="button" id="tog-col-index" onclick="toggleColumnGroup('index')" class="btn-sm" style="background:var(--cat-index-bg); color:var(--cat-index); border:1px solid #A7F3D0;">شاخص ماهانه</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- جدول اصلی دفتر نمره -->
+          <div class="matrix-scroll-wrap">
+            <div id="gb-matrix-container"></div>
+          </div>
+
+          <div class="flex-gap" style="margin-top:10px; font-size:11.5px; color:var(--text-muted);">
+            <span>راهنما:</span>
+            <span class="badge badge-green">✓ حاضر</span>
+            <span class="badge badge-red">✕ غایب</span>
+            <span class="badge badge-amber">◷ تأخیر</span>
+            <span class="badge badge-blue">* غیبت موجه</span>
+          </div>
+        </div>
+
+        <!-- تب 3: پروفایل دانش‌آموز (نمای معلم) -->
+        <div id="tview-profile" class="hidden">
+          <div class="card flex-between">
+            <div>
+              <h2 style="font-size:17px; font-weight:800;">پروفایل تحلیلی دانش‌آموز</h2>
+              <p style="font-size:12px; color:var(--text-muted);">کارنامه، سابقه حضور، نمودار پیشرفت و یادداشت‌های معلم</p>
+            </div>
+            <div style="min-width:220px;">
+              <select id="prof-student-select" onchange="renderTeacherStudentProfile()"></select>
+            </div>
+          </div>
+          <div id="teacher-student-profile-body"></div>
+        </div>
+
+        <!-- تب 4: گزارش کلاس -->
+        <div id="tview-report" class="hidden">
+          <div class="card flex-between">
+            <div>
+              <h2 style="font-size:17px; font-weight:800;">گزارش آماری و وضعیت کلی کلاس</h2>
+              <p id="rep-class-subtitle" style="font-size:12px; color:var(--text-muted);"></p>
+            </div>
+            <button type="button" onclick="exportClassGradebookCSV()" id="btn-export-class-csv" class="btn-primary btn-sm">خروجی اکسل (CSV)</button>
+          </div>
+          <div id="class-report-body"></div>
+        </div>
+
+        <!-- تب 5: تنظیمات حساب و فرمول شاخص -->
+        <div id="tview-settings" class="hidden">
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="margin-bottom:12px;">مشخصات معلم و مقطع ارزشیابی</h3>
+              <div class="field">
+                <label>نام و نام خانوادگی</label>
+                <input type="text" id="set-full-name" />
+              </div>
+              <div class="field">
+                <label>مقطع ارزشیابی پیش‌فرض</label>
+                <select id="set-edu-level">
+                  <option value="secondary">متوسطه اول و دوم (ارزشیابی کمی و عددی)</option>
+                  <option value="elementary">دوره ابتدایی (ارزشیابی توصیفی ۴ سطحی)</option>
+                </select>
+                <div style="font-size:11.5px; color:var(--text-muted); margin-top:4px;">برای تغییر مقطع یک کلاس خاص، از دکمه ویرایش همان کلاس در داشبورد استفاده کنید.</div>
+              </div>
+              <button type="button" onclick="saveTeacherProfileSettings()" class="btn-primary btn-sm">ذخیره مشخصات</button>
+            </div>
+
+            <div class="card">
+              <h3 style="margin-bottom:12px;">تنظیم وزن‌ها و فرمول شاخص ماهانه</h3>
+              <div class="grid-3">
+                <div class="field">
+                  <label>وزن آزمون‌ها (%)</label>
+                  <input type="number" id="set-w-exam" min="0" max="100" value="50" />
+                </div>
+                <div class="field">
+                  <label>پرسش کلاسی (%)</label>
+                  <input type="number" id="set-w-quiz" min="0" max="100" value="40" />
+                </div>
+                <div class="field">
+                  <label>فعالیت و تکلیف (%)</label>
+                  <input type="number" id="set-w-act" min="0" max="100" value="10" />
+                </div>
+              </div>
+              <label class="toggle-row" for="set-w-normalize">
+                <div>
+                  <div style="font-size:12.5px; font-weight:700;">نرمال‌سازی خودکار در صورت نبود نمره</div>
+                  <div style="font-size:11px; color:var(--text-muted);">اگر در یک ماه یکی از دسته‌ها نمره نداشت، سهم آن بین دسته‌های دارای نمره تقسیم شود.</div>
+                </div>
+                <span class="switch-wrap">
+                  <input type="checkbox" id="set-w-normalize" checked />
+                  <span class="switch-slider"></span>
+                </span>
+              </label>
+              <button type="button" onclick="saveIndexWeightsSettings()" class="btn-primary btn-sm">ذخیره وزن‌های شاخص</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="margin-bottom:12px;">تغییر رمز عبور</h3>
+              <div class="field">
+                <label>رمز عبور جدید (حداقل 6 کاراکتر)</label>
+                <input type="password" id="set-new-pass" class="ltr" placeholder="••••••" />
+              </div>
+              <div class="field">
+                <label>تکرار رمز عبور جدید</label>
+                <input type="password" id="set-new-pass2" class="ltr" placeholder="••••••" />
+              </div>
+              <button type="button" onclick="changeAccountPassword()" class="btn-outline btn-sm">بروزرسانی رمز عبور</button>
+            </div>
+
+            <div class="card">
+              <h3 style="margin-bottom:8px;">مدیریت کل سامانه</h3>
+              <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">اگر مدیر سامانه هستید، از این بخش می‌توانید پنل مدیریت پلن‌ها، اشتراک‌ها و معلمان را فعال یا باز کنید.</p>
+              <button type="button" onclick="openAdminActivationPrompt()" class="btn-soft btn-sm">ورود / فعال‌سازی مدیریت کل</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- نوار ناوبری پایین صفحه در موبایل (معلم) -->
+    <nav class="bottom-nav">
+      <button type="button" onclick="switchTeacherView('dashboard')" id="bnav-dashboard" class="bottom-nav-btn active">
+        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>داشبورد</span>
+      </button>
+      <button type="button" onclick="switchTeacherView('gradebook')" id="bnav-gradebook" class="bottom-nav-btn">
+        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+        <span>دفتر نمره</span>
+      </button>
+      <button type="button" onclick="switchTeacherView('profile')" id="bnav-profile" class="bottom-nav-btn">
+        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>پروفایل</span>
+      </button>
+      <button type="button" onclick="switchTeacherView('report')" id="bnav-report" class="bottom-nav-btn">
+        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>گزارش</span>
+      </button>
+      <button type="button" onclick="switchTeacherView('settings')" id="bnav-settings" class="bottom-nav-btn">
+        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>تنظیمات</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ==================== 5. پنل مدیریت کل (Super Admin) ==================== -->
+  <section id="admin-app-section" class="app-layout hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-icon" style="background:#111827;">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <div style="font-weight:800; font-size:14.5px;">مدیریت کل سامانه</div>
+          <div style="font-size:11px; color:var(--text-muted);">کنترل پلن‌ها و معلمان</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button type="button" onclick="switchAdminView('teachers')" id="asnav-teachers" class="nav-item active">معلمان و فعالیت‌ها</button>
+        <button type="button" onclick="switchAdminView('plans')" id="asnav-plans" class="nav-item">پلن‌ها و سقف مصرف</button>
+        <button type="button" onclick="switchAdminView('announcements')" id="asnav-announcements" class="nav-item">اطلاعیه‌های سراسری</button>
+        <button type="button" onclick="switchAdminView('security')" id="asnav-security" class="nav-item">امنیت و ایمیل مدیر</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" onclick="switchWorkspaceMode('teacher')" class="btn-soft btn-sm" style="width:100%; margin-bottom:8px;">بازگشت به دفتر نمره من</button>
+        <button type="button" onclick="handleLogout()" class="btn-outline btn-sm" style="width:100%;">خروج</button>
+      </div>
+    </aside>
+
+    <div class="mobile-topbar">
+      <strong style="font-size:14px;">پنل مدیریت کل</strong>
+      <div class="flex-gap">
+        <button type="button" onclick="switchWorkspaceMode('teacher')" class="btn-soft btn-sm">دفتر نمره من</button>
+        <button type="button" onclick="handleLogout()" class="btn-outline btn-sm">خروج</button>
+      </div>
+    </div>
+
+    <main class="workspace-main">
+      <div class="workspace-inner">
+        <!-- تب 1 ادمین: معلمان و آمار کل -->
+        <div id="aview-teachers">
+          <div class="flex-between" style="margin-bottom:12px;">
+            <h2 style="font-size:18px; font-weight:800;">نمای کلی و مدیریت معلمان</h2>
+            <button type="button" onclick="loadSuperAdminDashboard()" class="btn-outline btn-sm">↻ بروزرسانی</button>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-box"><div class="kpi-val" id="adm-kpi-teachers">0</div><div class="kpi-lbl">کل معلمان</div></div>
+            <div class="kpi-box"><div class="kpi-val" id="adm-kpi-classes">0</div><div class="kpi-lbl">کل کلاس‌ها</div></div>
+            <div class="kpi-box"><div class="kpi-val" id="adm-kpi-students">0</div><div class="kpi-lbl">دانش‌آموزان ثبت‌شده</div></div>
+            <div class="kpi-box"><div class="kpi-val" id="adm-kpi-grades">0</div><div class="kpi-lbl">نمرات و حضور ثبت‌شده</div></div>
+          </div>
+
+          <div class="card">
+            <div class="field" style="margin-bottom:12px;">
+              <input type="text" id="adm-teacher-search" placeholder="جستجوی نام یا ایمیل معلم..." oninput="renderAdminTeachersCards()" />
+            </div>
+            <div id="adm-teachers-list"></div>
+          </div>
+        </div>
+
+        <!-- تب 2 ادمین: مدیریت پلن‌ها و سقف مصرف هر قابلیت -->
+        <div id="aview-plans" class="hidden">
+          <div class="flex-between" style="margin-bottom:12px;">
+            <div>
+              <h2 style="font-size:18px; font-weight:800;">پلن‌ها و تعیین سقف مصرف هر قابلیت</h2>
+              <p style="font-size:12px; color:var(--text-muted);">میزان مجاز هر قابلیت را برای پلن‌های مختلف تنظیم کنید</p>
+            </div>
+            <button type="button" onclick="openPlanEditorModal(null)" class="btn-primary btn-sm">+ تعریف پلن جدید</button>
+          </div>
+          <div id="adm-plans-list" class="grid-3"></div>
+        </div>
+
+        <!-- تب 3 ادمین: اطلاعیه‌های سراسری -->
+        <div id="aview-announcements" class="hidden">
+          <div class="card">
+            <h3 style="margin-bottom:10px;">ارسال اطلاعیه جدید برای معلمان</h3>
+            <div class="field">
+              <label>عنوان اطلاعیه</label>
+              <input type="text" id="adm-ann-title" placeholder="مثلاً: بروزرسانی جدید دفتر نمره" />
+            </div>
+            <div class="field">
+              <label>متن پیام</label>
+              <textarea id="adm-ann-body" rows="3" placeholder="متن اطلاعیه..."></textarea>
+            </div>
+            <button type="button" onclick="createAnnouncement()" class="btn-primary btn-sm">انتشار اطلاعیه</button>
+          </div>
+          <div id="adm-announcements-list"></div>
+        </div>
+
+        <!-- تب 4 ادمین: تنظیمات ایمیل و رمز عبور مدیر -->
+        <div id="aview-security" class="hidden">
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="margin-bottom:10px;">تغییر ایمیل ورود مدیر</h3>
+              <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">ایمیل فعلی: <strong id="adm-current-email" class="ltr"></strong></p>
+              <div class="field">
+                <label>ایمیل جدید مدیر</label>
+                <input type="email" id="adm-new-email" class="ltr" placeholder="new-admin@example.com" />
+              </div>
+              <button type="button" onclick="updateAdminEmail()" class="btn-primary btn-sm">تغییر ایمیل مدیر</button>
+            </div>
+
+            <div class="card">
+              <h3 style="margin-bottom:10px;">تغییر رمز عبور مدیر</h3>
+              <div class="field">
+                <label>رمز عبور جدید (حداقل 6 کاراکتر)</label>
+                <input type="password" id="adm-new-pass" class="ltr" placeholder="••••••" />
+              </div>
+              <div class="field">
+                <label>تکرار رمز عبور جدید</label>
+                <input type="password" id="adm-new-pass2" class="ltr" placeholder="••••••" />
+              </div>
+              <button type="button" onclick="updateAdminPassword()" class="btn-primary btn-sm">تغییر رمز عبور</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- نوار ناوبری پایین صفحه در موبایل (مدیر کل) -->
+    <nav class="bottom-nav" style="grid-template-columns: repeat(4, 1fr);">
+      <button type="button" onclick="switchAdminView('teachers')" id="abnav-teachers" class="bottom-nav-btn active">
+        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>معلمان</span>
+      </button>
+      <button type="button" onclick="switchAdminView('plans')" id="abnav-plans" class="bottom-nav-btn">
+        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        <span>پلن‌ها</span>
+      </button>
+      <button type="button" onclick="switchAdminView('announcements')" id="abnav-announcements" class="bottom-nav-btn">
+        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>اطلاعیه‌ها</span>
+      </button>
+      <button type="button" onclick="switchAdminView('security')" id="abnav-security" class="bottom-nav-btn">
+        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>امنیت مدیر</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ==================== پنجره بازشونده سراسری (Modal / Bottom Sheet) ==================== -->
+  <div id="global-modal" class="modal-backdrop hidden" onclick="if(event.target === this) closeGlobalModal()">
+    <div class="modal-box">
+      <div class="flex-between" style="border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px;">
+        <strong id="modal-title" style="font-size:15.5px;"></strong>
+        <button type="button" onclick="closeGlobalModal()" class="btn-outline btn-sm">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+<script>
+  // ==================== وضعیت سراسری برنامه ====================
+  let authSession = null;
+  let currentProfile = null;
+  let currentPlan = null;
+  let teacherClasses = [];
+  let activeClass = null;
+
+  let classStudents = [];
+  let classSessions = [];
+  let classEvaluations = [];
+  let classAttendanceMap = new Map();
+  let classGradesMap = new Map();
+
+  let visibleColGroups = { session: true, activity: true, exam: true, index: true };
+
+  let adminDataCache = { teachers: [], plans: [], classes: [], students: [], announcements: [], attendanceCount: 0, gradesCount: 0 };
+
+  const SHAMSI_MONTH_NAMES = [
+    "", "فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
+    "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"
+  ];
+
+  const DESC_LEVELS = {
+    4: { label: "خیلی خوب", cls: "badge-desc-4" },
+    3: { label: "خوب", cls: "badge-desc-3" },
+    2: { label: "قابل قبول", cls: "badge-desc-2" },
+    1: { label: "نیازمند تلاش بیشتر", cls: "badge-desc-1" }
+  };
+
+  // ==================== ابزارهای اعداد لاتین و تقویم شمسی ====================
+  function toLatinDigits(str) {
+    return String(str ?? "")
+      .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+      .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+  }
+
+  function escapeHtml(text) {
+    if (text === null || text === undefined) return "";
+    return toLatinDigits(String(text))
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function normalizeFa(str) {
+    return toLatinDigits(String(str || "")).replace(/ي/g, "ی").replace(/ك/g, "ک").trim();
+  }
+
+  function getTodayShamsiStr() {
+    try {
+      const fmt = new Intl.DateTimeFormat("en-US-u-ca-persian", {
+        timeZone: "Asia/Tehran",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      });
+      const parts = fmt.formatToParts(new Date());
+      const y = parts.find(p => p.type === "year").value;
+      const m = parts.find(p => p.type === "month").value;
+      const d = parts.find(p => p.type === "day").value;
+      return toLatinDigits(`${y}/${m}/${d}`);
+    } catch (_) {
+      return "1405/09/24";
+    }
+  }
+
+  function getMonthKeyFromShamsi(shamsiStr) {
+    const clean = toLatinDigits(shamsiStr || "").trim();
+    const parts = clean.split(/[\/\-]/);
+    if (parts.length >= 2) {
+      const y = parts[0].padStart(4, "0");
+      const m = parts[1].padStart(2, "0");
+      return `${y}-${m}`;
+    }
+    return "1405-09";
+  }
+
+  function formatShamsiMonthTitle(monthKey) {
+    const parts = String(monthKey || "").split("-");
+    if (parts.length === 2) {
+      const y = parts[0];
+      const mIdx = parseInt(parts[1], 10);
+      if (SHAMSI_MONTH_NAMES[mIdx]) {
+        return `${SHAMSI_MONTH_NAMES[mIdx]} ${y}`;
+      }
+    }
+    return monthKey;
+  }
+
+  function jalaliToGregorian(jy, jm, jd) {
+    jy += 1595;
+    let days = -355668 + (365 * jy) + (Math.floor(jy / 33) * 8) + Math.floor(((jy % 33) + 3) / 4) + jd + (jm < 7 ? (jm - 1) * 31 : ((jm - 7) * 30) + 186);
+    let gy = 400 * Math.floor(days / 146097);
+    days %= 146097;
+    if (days > 36524) {
+      gy += 100 * Math.floor(--days / 36524);
+      days %= 36524;
+      if (days >= 365) days++;
+    }
+    gy += 4 * Math.floor(days / 1461);
+    days %= 1461;
+    if (days > 365) {
+      gy += Math.floor((days - 1) / 365);
+      days = (days - 1) % 365;
+    }
+    let gd = days + 1;
+    const sal_a = [0, 31, ((gy % 4 === 0 && gy % 100 !== 0) || (gy % 400 === 0)) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    let gm = 1;
+    for (gm = 1; gm <= 12 && gd > sal_a[gm]; gm++) gd -= sal_a[gm];
+    return { gy, gm, gd };
+  }
+
+  function buildIranIsoTimestamp(shamsiDateStr, time24Str) {
+    const cleanDate = toLatinDigits(shamsiDateStr).trim();
+    const cleanTime = toLatinDigits(time24Str || "00:00").trim();
+    const dParts = cleanDate.split(/[\/\-]/);
+    const tParts = cleanTime.split(":");
+    if (dParts.length !== 3 || tParts.length < 2) return null;
+    const jy = parseInt(dParts[0], 10);
+    const jm = parseInt(dParts[1], 10);
+    const jd = parseInt(dParts[2], 10);
+    const hh = parseInt(tParts[0], 10);
+    const mm = parseInt(tParts[1], 10);
+    if (isNaN(jy) || isNaN(jm) || isNaN(jd) || isNaN(hh) || isNaN(mm)) return null;
+    const { gy, gm, gd } = jalaliToGregorian(jy, jm, jd);
+    const pad = n => String(n).padStart(2, "0");
+    return `${gy}-${pad(gm)}-${pad(gd)}T${pad(hh)}:${pad(mm)}:00+03:30`;
+  }
+
+  // ==================== ارتباط امن با Supabase Auth & REST ====================
+  async function sbAuthFetch(endpoint, bodyObj, method = "POST") {
+    const headers = {
+      "apikey": SUPABASE_ANON_KEY,
+      "Content-Type": "application/json"
+    };
+    if (authSession && authSession.access_token) {
+      headers["Authorization"] = `Bearer ${authSession.access_token}`;
+    }
+    const res = await fetch(`${SUPABASE_URL}/auth/v1/${endpoint}`, {
+      method,
+      headers,
+      body: bodyObj ? JSON.stringify(bodyObj) : undefined
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.error_description || data.msg || data.message || "خطا در احراز هویت");
+    }
+    return data;
+  }
+
+  async function sbRest(path, options = {}) {
+    const headers = {
+      "apikey": SUPABASE_ANON_KEY,
+      "Content-Type": "application/json",
+      ...(options.headers || {})
+    };
+    if (authSession && authSession.access_token) {
+      headers["Authorization"] = `Bearer ${authSession.access_token}`;
+    } else if (SUPABASE_ANON_KEY.startsWith("eyJ")) {
+      headers["Authorization"] = `Bearer ${SUPABASE_ANON_KEY}`;
+    }
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+      ...options,
+      headers
+    });
+    if (!res.ok) {
+      const errTxt = await res.text();
+      throw new Error(errTxt || `HTTP ${res.status}`);
+    }
+    if (res.status === 204) return null;
+    const txt = await res.text();
+    return txt ? JSON.parse(txt) : null;
+  }
+
+  // ==================== راه‌اندازی اولیه و مسیریابی URL ====================
+  window.onload = async () => {
+    const params = new URLSearchParams(window.location.search);
+    const attendToken = params.get("attend");
+    const portalCode = params.get("portal");
+
+    if (attendToken) {
+      showRootSection("public-attend-section");
+      await initPublicAttendancePage(attendToken);
+      return;
+    }
+
+    if (portalCode) {
+      showRootSection("public-portal-section");
+      document.getElementById("portal-class-code").value = portalCode;
+      return;
+    }
+
+    const saved = localStorage.getItem("gb_auth_session");
+    if (saved) {
+      try {
+        authSession = JSON.parse(saved);
+        if (authSession && authSession.refresh_token) {
+          const refreshed = await sbAuthFetch("token?grant_type=refresh_token", {
+            refresh_token: authSession.refresh_token
+          });
+          authSession = refreshed;
+          localStorage.setItem("gb_auth_session", JSON.stringify(authSession));
+        }
+        await bootAuthenticatedWorkspace();
+        return;
+      } catch (_) {
+        localStorage.removeItem("gb_auth_session");
+        authSession = null;
+      }
+    }
+
+    showRootSection("auth-section");
+  };
+
+  function showRootSection(sectionId) {
+    ["public-attend-section", "public-portal-section", "auth-section", "teacher-app-section", "admin-app-section"]
+      .forEach(id => document.getElementById(id).classList.toggle("hidden", id !== sectionId));
+  }
+
+  // ==================== ورود، ثبت‌نام و خروج ====================
+  function switchAuthForm(mode) {
+    document.getElementById("auth-alert").classList.add("hidden");
+    document.getElementById("form-login").classList.toggle("hidden", mode !== "login");
+    document.getElementById("form-register").classList.toggle("hidden", mode !== "register");
+    document.getElementById("form-forgot").classList.toggle("hidden", mode !== "forgot");
+    const titles = {
+      login: "ورود به حساب کاربری",
+      register: "ساخت حساب معلم جدید",
+      forgot: "بازیابی رمز عبور"
+    };
+    document.getElementById("auth-subtitle").innerText = titles[mode] || "";
+  }
+
+  function showAuthError(msg) {
+    const box = document.getElementById("auth-alert");
+    box.innerText = msg;
+    box.classList.remove("hidden");
+  }
+
+  async function handleAuthLogin() {
+    const email = toLatinDigits(document.getElementById("login-email").value).trim();
+    const password = document.getElementById("login-password").value;
+    if (!email || !password) {
+      showAuthError("لطفاً ایمیل و رمز عبور خود را وارد کنید.");
+      return;
+    }
+    const btn = document.getElementById("btn-auth-login");
+    btn.disabled = true;
+    btn.innerText = "در حال ورود...";
+    try {
+      authSession = await sbAuthFetch("token?grant_type=password", { email, password });
+      localStorage.setItem("gb_auth_session", JSON.stringify(authSession));
+      await bootAuthenticatedWorkspace();
+    } catch (e) {
+      showAuthError("ایمیل یا رمز عبور اشتباه است: " + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.innerText = "ورود به سامانه";
+    }
+  }
+
+  async function handleAuthRegister() {
+    const fullName = document.getElementById("reg-name").value.trim();
+    const level = document.getElementById("reg-level").value;
+    const email = toLatinDigits(document.getElementById("reg-email").value).trim();
+    const p1 = document.getElementById("reg-password").value;
+    const p2 = document.getElementById("reg-password2").value;
+
+    if (!fullName || !email || !p1) {
+      showAuthError("لطفاً تمام فیلدها را کامل کنید.");
+      return;
+    }
+    if (p1.length < 6) {
+      showAuthError("رمز عبور باید حداقل 6 کاراکتر باشد.");
+      return;
+    }
+    if (p1 !== p2) {
+      showAuthError("رمز عبور و تکرار آن یکسان نیستند.");
+      return;
+    }
+
+    const btn = document.getElementById("btn-auth-reg");
+    btn.disabled = true;
+    btn.innerText = "در حال ساخت حساب...";
+    try {
+      const res = await sbAuthFetch("signup", {
+        email,
+        password: p1,
+        data: { full_name: fullName }
+      });
+      if (res && res.access_token) {
+        authSession = res;
+        localStorage.setItem("gb_auth_session", JSON.stringify(authSession));
+        await sbRest(`gb_profiles?id=eq.${authSession.user.id}`, {
+          method: "PATCH",
+          headers: { "Prefer": "return=minimal" },
+          body: JSON.stringify({ full_name: fullName, education_level: level })
+        });
+        await bootAuthenticatedWorkspace();
+      } else {
+        alert("حساب شما ساخته شد. اکنون وارد شوید.");
+        switchAuthForm("login");
+      }
+    } catch (e) {
+      showAuthError("خطا در ثبت‌نام: " + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.innerText = "ساخت حساب معلم";
+    }
+  }
+
+  async function handleAuthForgot() {
+    const email = toLatinDigits(document.getElementById("forgot-email").value).trim();
+    if (!email) {
+      showAuthError("ایمیل خود را وارد کنید.");
+      return;
+    }
+    try {
+      await sbAuthFetch("recover", { email });
+      alert("لینک تغییر رمز عبور به ایمیل شما ارسال شد.");
+      switchAuthForm("login");
+    } catch (e) {
+      showAuthError(e.message);
+    }
+  }
+
+  async function handleLogout() {
+    try {
+      if (authSession) await sbAuthFetch("logout", null);
+    } catch (_) {}
+    localStorage.removeItem("gb_auth_session");
+    authSession = null;
+    currentProfile = null;
+    activeClass = null;
+    showRootSection("auth-section");
+  }
+
+  // ==================== بارگذاری فضای کار معلم / مدیر ====================
+  async function bootAuthenticatedWorkspace() {
+    const userId = authSession.user.id;
+    const profiles = await sbRest(`gb_profiles?id=eq.${userId}`);
+    if (!profiles || profiles.length === 0) {
+      throw new Error("پروفایل کاربری یافت نشد.");
+    }
+    currentProfile = profiles[0];
+
+    if (currentProfile.plan_id) {
+      const plans = await sbRest(`gb_plans?id=eq.${currentProfile.plan_id}`);
+      currentPlan = plans && plans[0] ? plans[0] : null;
+    }
+
+    const isAdmin = currentProfile.role === "admin";
+    document.getElementById("btn-go-admin-sidebar").classList.toggle("hidden", !isAdmin);
+    document.getElementById("btn-go-admin-mob").classList.toggle("hidden", !isAdmin);
+
+    document.getElementById("sb-teacher-name").innerText = currentProfile.full_name;
+    document.getElementById("set-full-name").value = currentProfile.full_name;
+    document.getElementById("set-edu-level").value = currentProfile.education_level || "secondary";
+
+    const w = currentProfile.index_weights || { exam: 50, class_quiz: 40, activity: 10, normalize_missing: true };
+    document.getElementById("set-w-exam").value = w.exam ?? 50;
+    document.getElementById("set-w-quiz").value = w.class_quiz ?? 40;
+    document.getElementById("set-w-act").value = w.activity ?? 10;
+    document.getElementById("set-w-normalize").checked = w.normalize_missing !== false;
+
+    const expired = currentProfile.expires_at && new Date() > new Date(currentProfile.expires_at);
+    const susBanner = document.getElementById("teacher-suspended-banner");
+    if (!currentProfile.is_active || expired) {
+      susBanner.classList.remove("hidden");
+      susBanner.innerText = expired
+        ? `مهلت اشتراک شما در تاریخ ${toLatinDigits(currentProfile.expires_date_shamsi || "")} به پایان رسیده است. برای تمدید با مدیر سامانه تماس بگیرید.`
+        : "حساب کاربری شما توسط مدیر سامانه موقتاً تعلیق شده است.";
+    } else {
+      susBanner.classList.add("hidden");
+    }
+
+    showRootSection("teacher-app-section");
+    await Promise.all([loadTeacherAnnouncements(), loadTeacherClasses()]);
+    switchTeacherView("dashboard");
+  }
+
+  function switchWorkspaceMode(mode) {
+    if (mode === "admin") {
+      if (currentProfile?.role !== "admin") return;
+      showRootSection("admin-app-section");
+      loadSuperAdminDashboard();
+      switchAdminView("teachers");
+    } else {
+      showRootSection("teacher-app-section");
+      loadTeacherClasses();
+    }
+  }
+
+  function switchTeacherView(view) {
+    if (["gradebook", "profile", "report"].includes(view) && !activeClass) {
+      if (teacherClasses.length > 0) {
+        selectAndOpenClass(teacherClasses[0].id, view);
+        return;
+      } else {
+        alert("ابتدا از بخش داشبورد یک کلاس بسازید.");
+        view = "dashboard";
+      }
+    }
+
+    ["dashboard", "gradebook", "profile", "report", "settings"].forEach(v => {
+      document.getElementById(`tview-${v}`).classList.toggle("hidden", v !== view);
+      document.getElementById(`snav-${v}`)?.classList.toggle("active", v === view);
+      document.getElementById(`bnav-${v}`)?.classList.toggle("active", v === view);
+    });
+
+    if (view === "profile") renderTeacherStudentProfile();
+    if (view === "report") renderClassAnalyticsReport();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // ==================== داشبورد، اطلاعیه‌ها و مدیریت کلاس‌ها ====================
+  async function loadTeacherAnnouncements() {
+    try {
+      const anns = await sbRest("gb_announcements?is_active=eq.true&order=created_at.desc");
+      const box = document.getElementById("teacher-announcements-box");
+      if (!anns || anns.length === 0) {
+        box.innerHTML = "";
+        return;
+      }
+      box.innerHTML = anns.map(a => `
+        <div class="alert-box alert-info">
+          <strong>📢 ${escapeHtml(a.title)}:</strong> ${escapeHtml(a.body)}
+        </div>
+      `).join("");
+    } catch (_) {}
+  }
+
+  async function loadTeacherClasses() {
+    const userId = authSession.user.id;
+    const [classes, links] = await Promise.all([
+      sbRest(`gb_classes?teacher_id=eq.${userId}&order=created_at.desc`),
+      sbRest(`gb_class_students?select=class_id&is_active=eq.true`)
+    ]);
+    teacherClasses = classes || [];
+
+    const countMap = new Map();
+    (links || []).forEach(l => countMap.set(l.class_id, (countMap.get(l.class_id) || 0) + 1));
+
+    const p = currentPlan || { name: "پیش‌فرض", max_classes: 2, max_students_per_class: 35, max_sessions_per_class: 15, max_columns_per_class: 12 };
+    const expTxt = currentProfile.expires_date_shamsi ? ` | اعتبار تا: ${toLatinDigits(currentProfile.expires_date_shamsi)}` : "";
+    document.getElementById("teacher-plan-quota-bar").innerHTML = `
+      <div class="flex-between" style="font-size:12.5px;">
+        <div>
+          <strong>پلن فعال: ${escapeHtml(p.name)}</strong>${expTxt}
+        </div>
+        <div class="flex-gap">
+          <span class="badge badge-indigo">کلاس‌ها: ${teacherClasses.length} از ${p.max_classes}</span>
+          <span class="badge">سقف دانش‌آموز: ${p.max_students_per_class} نفر</span>
+          <span class="badge">سقف ستون‌ها: ${p.max_columns_per_class}</span>
+        </div>
+      </div>
+    `;
+
+    const grid = document.getElementById("dashboard-classes-grid");
+    if (teacherClasses.length === 0) {
+      grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:32px;">هنوز کلاسی نساخته‌اید. روی دکمه <b>«+ کلاس جدید»</b> کلیک کنید.</div>`;
+      return;
+    }
+
+    grid.innerHTML = teacherClasses.map(cls => {
+      const cnt = countMap.get(cls.id) || 0;
+      const lvlTxt = cls.education_level === "elementary" ? "ابتدایی (توصیفی)" : "متوسطه (کمی)";
+      return `
+        <div class="class-card" onclick="selectAndOpenClass('${cls.id}', 'gradebook')">
+          <div class="flex-between" style="margin-bottom:10px;">
+            <span class="badge badge-indigo">${lvlTxt}</span>
+            <div class="flex-gap" onclick="event.stopPropagation()">
+              <button type="button" onclick="openEditClassModal('${cls.id}')" class="btn-outline btn-sm" style="padding:4px 8px;">ویرایش</button>
+              <button type="button" onclick="deleteClass('${cls.id}', '${escapeHtml(cls.name)}')" class="btn-danger btn-sm" style="padding:4px 8px;">حذف</button>
+            </div>
+          </div>
+          <div style="font-size:16px; font-weight:800; margin-bottom:4px;">${escapeHtml(cls.name)}</div>
+          ${cls.subject ? `<div style="font-size:12.5px; color:var(--text-secondary); margin-bottom:8px;">درس: ${escapeHtml(cls.subject)}</div>` : ""}
+          <div class="flex-between" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
+            <span>👥 ${cnt} دانش‌آموز</span>
+            <span style="color:var(--primary); font-weight:700;">ورود به دفتر نمره ←</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function checkTeacherAccountUsable() {
+    const expired = currentProfile.expires_at && new Date() > new Date(currentProfile.expires_at);
+    if (!currentProfile.is_active || expired) {
+      alert("حساب شما غیرفعال یا منقضی شده است و امکان ثبت تغییرات وجود ندارد.");
+      return false;
+    }
+    return true;
+  }
+
+  function openCreateClassModal() {
+    if (!checkTeacherAccountUsable()) return;
+    const maxCls = currentPlan ? currentPlan.max_classes : 2;
+    if (teacherClasses.length >= maxCls) {
+      alert(`سقف تعداد کلاس‌های مجاز در پلن فعلی شما (${maxCls} کلاس) تکمیل شده است. برای افزایش سقف با مدیر تماس بگیرید.`);
+      return;
+    }
+    const defLvl = currentProfile.education_level || "secondary";
+    openGlobalModal("ساخت کلاس جدید", `
+      <div class="field">
+        <label>نام کلاس (مثلاً: نهم دو - مدرسه زکیه)</label>
+        <input type="text" id="m-cls-name" placeholder="نام کلاس را بنویسید..." />
+      </div>
+      <div class="field">
+        <label>نام درس (اختیاری)</label>
+        <input type="text" id="m-cls-subject" placeholder="مثلاً: مطالعات اجتماعی" />
+      </div>
+      <div class="field">
+        <label>نظام ارزشیابی این کلاس</label>
+        <select id="m-cls-level">
+          <option value="secondary" ${defLvl === "secondary" ? "selected" : ""}>متوسطه اول و دوم (ارزشیابی کمی و عددی)</option>
+          <option value="elementary" ${defLvl === "elementary" ? "selected" : ""}>دوره ابتدایی (ارزشیابی توصیفی ۴ سطحی)</option>
+        </select>
+      </div>
+      <div class="flex-between">
+        <button type="button" onclick="closeGlobalModal()" class="btn-outline">انصراف</button>
+        <button type="button" onclick="submitCreateClass()" class="btn-primary">ساخت کلاس</button>
+      </div>
+    `);
+  }
+
+  async function submitCreateClass() {
+    const name = document.getElementById("m-cls-name").value.trim();
+    const subject = document.getElementById("m-cls-subject").value.trim();
+    const level = document.getElementById("m-cls-level").value;
+    if (!name) { alert("نام کلاس الزامی است."); return; }
+
+    try {
+      const created = await sbRest("gb_classes", {
+        method: "POST",
+        headers: { "Prefer": "return=representation" },
+        body: JSON.stringify({
+          teacher_id: authSession.user.id,
+          name,
+          subject: subject || null,
+          education_level: level
+        })
+      });
+      closeGlobalModal();
+      await loadTeacherClasses();
+      if (created && created[0]) {
+        selectAndOpenClass(created[0].id, "gradebook");
+      }
+    } catch (e) {
+      alert("خطا در ساخت کلاس: " + e.message);
+    }
+  }
+
+  function openEditClassModal(classId) {
+    if (!checkTeacherAccountUsable()) return;
+    const cls = teacherClasses.find(c => c.id === classId);
+    if (!cls) return;
+    openGlobalModal("ویرایش مشخصات کلاس", `
+      <div class="field">
+        <label>نام کلاس</label>
+        <input type="text" id="m-edit-cls-name" value="${escapeHtml(cls.name)}" />
+      </div>
+      <div class="field">
+        <label>نام درس</label>
+        <input type="text" id="m-edit-cls-subject" value="${escapeHtml(cls.subject || "")}" />
+      </div>
+      <div class="field">
+        <label>نظام ارزشیابی کلاس</label>
+        <select id="m-edit-cls-level">
+          <option value="secondary" ${cls.education_level === "secondary" ? "selected" : ""}>متوسطه اول و دوم (کمی و عددی)</option>
+          <option value="elementary" ${cls.education_level === "elementary" ? "selected" : ""}>دوره ابتدایی (توصیفی ۴ سطحی)</option>
+        </select>
+      </div>
+      <div class="flex-between">
+        <button type="button" onclick="closeGlobalModal()" class="btn-outline">انصراف</button>
+        <button type="button" onclick="submitEditClass('${cls.id}')" class="btn-primary">ذخیره تغییرات</button>
+      </div>
+    `);
+  }
+
+  async function submitEditClass(classId) {
+    const name = document.getElementById("m-edit-cls-name").value.trim();
+    const subject = document.getElementById("m-edit-cls-subject").value.trim();
+    const level = document.getElementById("m-edit-cls-level").value;
+    if (!name) return;
+    try {
+      await sbRest(`gb_classes?id=eq.${classId}`, {
+        method: "PATCH",
+        headers: { "Prefer": "return=minimal" },
+        body: JSON.stringify({ name, subject: subject || null, education_level: level })
+      });
+      closeGlobalModal();
+      await loadTeacherClasses();
+      if (activeClass && activeClass.id === classId) {
+        await selectAndOpenClass(classId, "gradebook");
+      }
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  async function deleteClass(classId, className) {
+    if (!checkTeacherAccountUsable()) return;
+    if (!confirm(`آیا از حذف کامل کلاس «${className}» و تمام جلسات و نمرات آن مطمئن هستید؟`)) return;
+    try {
+      await sbRest(`gb_classes?id=eq.${classId}`, { method: "DELETE" });
+      if (activeClass && activeClass.id === classId) activeClass = null;
+      await loadTeacherClasses();
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  // ==================== بارگذاری داده‌های دفتر نمره یک کلاس ====================
+  async function selectAndOpenClass(classId, targetView = "gradebook") {
+    const cls = teacherClasses.find(c => c.id === classId);
+    if (!cls) return;
+    activeClass = cls;
+
+    document.getElementById("sb-active-class").innerText = `کلاس فعال: ${cls.name}`;
+    document.getElementById("mob-active-class-pill").innerText = cls.name;
+
+    await reloadActiveClassData();
+    switchTeacherView(targetView);
+  }
+
+  async function reloadActiveClassData() {
+    if (!activeClass) return;
+    const cid = activeClass.id;
+
+    const [links, sessions, evals] = await Promise.all([
+      sbRest(`gb_class_students?select=id,student_id,is_active,gb_students(id,full_name,student_code,teacher_notes)&class_id=eq.${cid}&is_active=eq.true`),
+      sbRest(`gb_sessions?class_id=eq.${cid}&order=session_date_shamsi.asc,created_at.asc`),
+      sbRest(`gb_evaluations?class_id=eq.${cid}&order=eval_date_shamsi.asc,created_at.asc`)
+    ]);
+
+    classStudents = (links || [])
+      .filter(l => l.gb_students)
+      .map(l => ({
+        linkId: l.id,
+        id: l.gb_students.id,
+        full_name: l.gb_students.full_name,
+        student_code: l.gb_students.student_code,
+        teacher_notes: l.gb_students.teacher_notes || ""
+      }))
+      .sort((a, b) => a.full_name.localeCompare(b.full_name, "fa"));
+
+    classSessions = sessions || [];
+    classEvaluations = evals || [];
+    classAttendanceMap = new Map();
+    classGradesMap = new Map();
+
+    const fetchPromises = [];
+    if (classSessions.length > 0) {
+      const sIds = classSessions.map(s => s.id).join(",");
+      fetchPromises.push(
+        sbRest(`gb_attendance?session_id=in.(${sIds})`).then(rows => {
+          (rows || []).forEach(r => classAttendanceMap.set(`${r.session_id}_${r.student_id}`, r));
+        })
+      );
+    }
+    if (classEvaluations.length > 0) {
+      const eIds = classEvaluations.map(e => e.id).join(",");
+      fetchPromises.push(
+        sbRest(`gb_grades?evaluation_id=in.(${eIds})`).then(rows => {
+          (rows || []).forEach(r => classGradesMap.set(`${r.evaluation_id}_${r.student_id}`, r));
+        })
+      );
+    }
+    await Promise.all(fetchPromises);
+
+    renderGradebookHeaderInfo();
+    renderGradebookMatrix();
+    populateProfileStudentSelect();
+  }
+
+  function renderGradebookHeaderInfo() {
+    if (!activeClass) return;
+    const isElem = activeClass.education_level === "elementary";
+    document.getElementById("gb-class-title").innerText = activeClass.name;
+    document.getElementById("gb-class-level-badge").innerText = isElem ? "ابتدایی (توصیفی ۴ سطحی)" : "متوسطه (کمی)";
+    document.getElementById("gb-class-sub").innerText = `${classStudents.length} دانش‌آموز | ${classSessions.length} جلسه | ${classEvaluations.length} ستون ارزیابی`;
+    document.getElementById("gb-filter-score-wrap").classList.toggle("hidden", isElem);
+  }
+
+  function toggleGbFiltersBox() {
+    const panel = document.getElementById("gb-filters-panel");
+    const btn = document.getElementById("btn-toggle-gb-filters");
+    const show = panel.classList.contains("hidden");
+    panel.classList.toggle("hidden", !show);
+    btn.innerText = show ? "فیلترها و نمایش ستون‌ها ▴" : "فیلترها و نمایش ستون‌ها ▾";
+  }
+
+  function toggleColumnGroup(group) {
+    visibleColGroups[group] = !visibleColGroups[group];
+    const btn = document.getElementById(`tog-col-${group}`);
+    btn.style.opacity = visibleColGroups[group] ? "1" : "0.45";
+    renderGradebookMatrix();
+  }
+
+  // ==================== محاسبه شاخص ماهانه (کمی و توصیفی ابتدایی) ====================
+  function computeStudentMonthlyIndex(studentId, monthKey) {
+    const isElem = activeClass?.education_level === "elementary";
+    const weights = currentProfile?.index_weights || { exam: 50, class_quiz: 40, activity: 10, normalize_missing: true };
+
+    const monthSessions = classSessions.filter(s => s.month_key === monthKey);
+    const monthExams = classEvaluations.filter(e => e.month_key === monthKey && e.category === "exam");
+    const monthActs = classEvaluations.filter(e => e.month_key === monthKey && (e.category === "activity" || e.category === "homework"));
+
+    const calcAvg = (items, getter) => {
+      const vals = items.map(getter).filter(v => v !== null && !isNaN(v));
+      if (vals.length === 0) return null;
+      return vals.reduce((a, b) => a + b, 0) / vals.length;
+    };
+
+    const scaleBase = isElem ? 4 : 20;
+
+    const examAvg = calcAvg(monthExams, ev => {
+      const g = classGradesMap.get(`${ev.id}_${studentId}`);
+      if (!g || g.score === null || g.score === undefined) return null;
+      const maxS = Number(ev.max_score) || scaleBase;
+      return isElem ? Number(g.score) : (Number(g.score) / maxS) * 20;
+    });
+
+    const quizAvg = calcAvg(monthSessions, sess => {
+      const a = classAttendanceMap.get(`${sess.id}_${studentId}`);
+      if (!a || a.class_score === null || a.class_score === undefined) return null;
+      const maxS = Number(a.max_score) || scaleBase;
+      return isElem ? Number(a.class_score) : (Number(a.class_score) / maxS) * 20;
+    });
+
+    const actAvg = calcAvg(monthActs, ev => {
+      const g = classGradesMap.get(`${ev.id}_${studentId}`);
+      if (!g || g.score === null || g.score === undefined) return null;
+      const maxS = Number(ev.max_score) || scaleBase;
+      return isElem ? Number(g.score) : (Number(g.score) / maxS) * 20;
+    });
+
+    const parts = [
+      { key: "exam", label: "آزمون‌ها", avg: examAvg, weight: Number(weights.exam) || 0 },
+      { key: "class_quiz", label: "پرسش کلاسی", avg: quizAvg, weight: Number(weights.class_quiz) || 0 },
+      { key: "activity", label: "فعالیت و تکلیف", avg: actAvg, weight: Number(weights.activity) || 0 }
+    ];
+
+    const available = parts.filter(p => p.avg !== null && p.weight > 0);
+    if (available.length === 0) {
+      return { value: null, descLevel: null, parts, effectiveWeights: {} };
+    }
+
+    const totalAvailWeight = available.reduce((s, p) => s + p.weight, 0);
+    let weightedSum = 0;
+    const effectiveWeights = {};
+
+    parts.forEach(p => {
+      if (p.avg !== null && p.weight > 0) {
+        const effW = weights.normalize_missing !== false
+          ? (p.weight / totalAvailWeight) * 100
+          : p.weight;
+        effectiveWeights[p.key] = Math.round(effW * 10) / 10;
+        weightedSum += p.avg * (effW / 100);
+      } else {
+        effectiveWeights[p.key] = 0;
+      }
+    });
+
+    const finalVal = Math.round(weightedSum * 10) / 10;
+    const descLevel = isElem ? Math.min(4, Math.max(1, Math.round(finalVal))) : null;
+
+    return { value: finalVal, descLevel, parts, effectiveWeights };
+  }
+
+  function formatCellScoreHtml(score, maxScore, isElem) {
+    if (score === null || score === undefined || score === "") return `<span style="color:var(--text-muted);">—</span>`;
+    const num = Number(score);
+    if (isElem) {
+      const lvl = Math.min(4, Math.max(1, Math.round(num)));
+      const info = DESC_LEVELS[lvl];
+      return `<span class="badge ${info.cls}" style="font-size:10.5px;">${info.label}</span>`;
+    }
+    const maxS = Number(maxScore) || 20;
+    const isLow = num < (maxS / 2);
+    return `<span class="${isLow ? 'score-low' : 'score-ok'}">${toLatinDigits(num)}</span>`;
+  }
+
+  // ==================== رندر ماتریس دفتر نمره ====================
+  function renderGradebookMatrix() {
+    const container = document.getElementById("gb-matrix-container");
+    if (!activeClass) return;
+
+    if (classStudents.length === 0) {
+      container.innerHTML = `<div style="padding:32px; text-align:center; color:var(--text-muted); font-size:13.5px;">هنوز دانش‌آموزی به این کلاس اضافه نشده است. از دکمه <b>«مدیریت دانش‌آموزان»</b> اسامی را وارد کنید.</div>`;
+      return;
+    }
+
+    const isElem = activeClass.education_level === "elementary";
+    const searchQ = normalizeFa(document.getElementById("gb-filter-search").value);
+    const belowVal = parseFloat(toLatinDigits(document.getElementById("gb-filter-below").value));
+    const onlyAbsents = document.getElementById("gb-filter-absents").checked;
+
+    const monthKeysSet = new Set();
+    classSessions.forEach(s => monthKeysSet.add(s.month_key));
+    classEvaluations.forEach(e => monthKeysSet.add(e.month_key));
+    const sortedMonthKeys = [...monthKeysSet].sort();
+
+    const filteredStudents = classStudents.filter(stu => {
+      if (searchQ && !normalizeFa(stu.full_name).includes(searchQ)) return false;
+      if (onlyAbsents) {
+        const hasAbsent = classSessions.some(s => classAttendanceMap.get(`${s.id}_${stu.id}`)?.status === "absent");
+        if (!hasAbsent) return false;
+      }
+      if (!isElem && !isNaN(belowVal)) {
+        const hasLowInSession = classSessions.some(s => {
+          const sc = classAttendanceMap.get(`${s.id}_${stu.id}`)?.class_score;
+          return sc !== null && sc !== undefined && Number(sc) < belowVal;
+        });
+        const hasLowInEval = classEvaluations.some(ev => {
+          const sc = classGradesMap.get(`${ev.id}_${stu.id}`)?.score;
+          return sc !== null && sc !== undefined && Number(sc) < belowVal;
+        });
+        if (!hasLowInSession && !hasLowInEval) return false;
+      }
+      return true;
+    });
+
+    let thHtml = `<th class="col-sticky-name">نام دانش‌آموز</th>`;
+
+    if (visibleColGroups.session) {
+      classSessions.forEach(sess => {
+        thHtml += `
+          <th class="gb-th-cell th-cat-session" onclick="openBulkSessionModal('${sess.id}')" title="کلیک برای ثبت یکجای حضور یا نمره این جلسه">
+            <div style="font-weight:800; color:var(--cat-session); font-size:12px;">${escapeHtml(sess.title)}</div>
+            <div style="font-size:10.5px; color:var(--text-muted);" class="ltr">${escapeHtml(sess.session_date_shamsi)}</div>
+          </th>
+        `;
+      });
+    }
+
+    const filteredEvals = classEvaluations.filter(ev => {
+      if (ev.category === "exam") return visibleColGroups.exam;
+      return visibleColGroups.activity;
+    });
+
+    filteredEvals.forEach(ev => {
+      const isExam = ev.category === "exam";
+      const thCls = isExam ? "th-cat-exam" : "th-cat-activity";
+      const txtCol = isExam ? "var(--cat-exam)" : "var(--cat-activity)";
+      const subLbl = isElem ? "توصیفی" : `از ${toLatinDigits(ev.max_score)}`;
+      thHtml += `
+        <th class="gb-th-cell ${thCls}" onclick="openEvalColumnActionsModal('${ev.id}')" title="کلیک برای ثبت یکجا یا ویرایش ستون">
+          <div style="font-weight:800; color:${txtCol}; font-size:12px;">${escapeHtml(ev.title)}</div>
+          <div style="font-size:10.5px; color:var(--text-muted);">${subLbl} | <span class="ltr">${escapeHtml(ev.eval_date_shamsi)}</span></div>
+        </th>
+      `;
+    });
+
+    if (visibleColGroups.index) {
+      sortedMonthKeys.forEach(mk => {
+        thHtml += `
+          <th class="gb-th-cell th-cat-index">
+            <div style="font-weight:800; color:var(--cat-index); font-size:12px;">${escapeHtml(formatShamsiMonthTitle(mk))}</div>
+            <div style="font-size:10.5px; color:var(--text-muted);">شاخص ماهانه</div>
+          </th>
+        `;
+      });
+    }
+
+    const rowsHtml = filteredStudents.map(stu => {
+      let tds = `<td class="col-sticky-name" onclick="jumpToStudentProfile('${stu.id}')" style="cursor:pointer;">${escapeHtml(stu.full_name)}</td>`;
+
+      if (visibleColGroups.session) {
+        classSessions.forEach(sess => {
+          const rec = classAttendanceMap.get(`${sess.id}_${stu.id}`);
+          let attBadge = "";
+          if (rec?.status === "present") attBadge = `<span class="att-icon att-present">✓</span>`;
+          else if (rec?.status === "absent") attBadge = `<span class="att-icon att-absent">✕</span>`;
+          else if (rec?.status === "late") attBadge = `<span class="att-icon att-late">◷</span>`;
+          else if (rec?.status === "excused") attBadge = `<span class="att-icon att-excused">*</span>`;
+
+          const scorePart = (rec && rec.class_score !== null && rec.class_score !== undefined)
+            ? `<div style="margin-top:3px;">${formatCellScoreHtml(rec.class_score, rec.max_score, isElem)}</div>`
+            : "";
+
+          const cellContent = (attBadge || scorePart) ? `${attBadge}${scorePart}` : `<span style="color:var(--text-muted);">—</span>`;
+          tds += `<td class="gb-td-cell" onclick="openSessionCellModal('${sess.id}', '${stu.id}')">${cellContent}</td>`;
+        });
+      }
+
+      filteredEvals.forEach(ev => {
+        const g = classGradesMap.get(`${ev.id}_${stu.id}`);
+        const cellContent = formatCellScoreHtml(g?.score, ev.max_score, isElem);
+        tds += `<td class="gb-td-cell" onclick="openGradeCellModal('${ev.id}', '${stu.id}')">${cellContent}</td>`;
+      });
+
+      if (visibleColGroups.index) {
+        sortedMonthKeys.forEach(mk => {
+          const idxRes = computeStudentMonthlyIndex(stu.id, mk);
+          let idxHtml = `<span style="color:var(--text-muted);">—</span>`;
+          if (idxRes.value !== null) {
+            if (isElem && idxRes.descLevel) {
+              const dInfo = DESC_LEVELS[idxRes.descLevel];
+              idxHtml = `<span class="badge ${dInfo.cls}" style="font-size:10.5px;">${dInfo.label}</span>`;
+            } else {
+              const clsName = idxRes.value < 10 ? "score-low" : "score-ok";
+              idxHtml = `<span class="${clsName}" style="color:${idxRes.value < 10 ? 'var(--danger)' : 'var(--cat-index)'};">${idxRes.value}</span>`;
+            }
+          }
+          tds += `<td class="gb-td-index" onclick="openMonthlyIndexModal('${stu.id}', '${mk}')">${idxHtml}</td>`;
+        });
+      }
+
+      return `<tr>${tds}</tr>`;
+    }).join("");
+
+    container.innerHTML = `
+      <table class="gb-table">
+        <thead><tr>${thHtml}</tr></thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    `;
+  }
+
+  // ==================== مودال‌های ثبت نمره، حضور، ثبت یکجا و شاخص ماهانه ====================
+  function openSessionCellModal(sessionId, studentId) {
+    if (!checkTeacherAccountUsable()) return;
+    const sess = classSessions.find(s => s.id === sessionId);
+    const stu = classStudents.find(s => s.id === studentId);
+    if (!sess || !stu) return;
+
+    const isElem = activeClass.education_level === "elementary";
+    const rec = classAttendanceMap.get(`${sessionId}_${studentId}`) || { status: null, class_score: null, max_score: isElem ? 4 : 20 };
+
+    let scoreInputHtml = "";
+    if (isElem) {
+      const cur = rec.class_score ? Math.round(Number(rec.class_score)) : 0;
+      scoreInputHtml = `
+        <label>ارزیابی توصیفی پرسش کلاسی:</label>
+        <input type="hidden" id="sc-desc-val" value="${cur || ""}" />
+        <div class="desc-choice-grid">
+          ${[4, 3, 2, 1].map(lvl => `
+            <button type="button" id="sc-desc-btn-${lvl}" onclick="selectDescChoice('sc-desc-val', 'sc-desc-btn-', ${lvl})" class="desc-choice-btn ${cur === lvl ? `selected-${lvl}` : ""}">${DESC_LEVELS[lvl].label}</button>
+          `).join("")}
+        </div>
+      `;
+    } else {
+      scoreInputHtml = `
+        <div class="grid-2">
+          <div class="field">
+            <label>نمره پرسش کلاسی</label>
+            <input type="number" id="sc-num-val" step="0.25" min="0" value="${rec.class_score !== null && rec.class_score !== undefined ? toLatinDigits(rec.class_score) : ""}" placeholder="خالی = بدون نمره" />
+          </div>
+          <div class="field">
+            <label>سقف نمره</label>
+            <input type="number" id="sc-max-val" step="0.5" min="1" value="${toLatinDigits(rec.max_score || 20)}" />
+          </div>
+        </div>
+      `;
+    }
+
+    openGlobalModal(`${sess.title} — ${stu.full_name}`, `
+      <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">تاریخ جلسه: <span class="ltr">${escapeHtml(sess.session_date_shamsi)}</span></div>
+      <div class="field">
+        <label>وضعیت حضور:</label>
+        <input type="hidden" id="sc-att-status" value="${rec.status || ""}" />
+        <div class="grid-2">
+          <button type="button" id="att-btn-present" onclick="selectAttStatus('present')" class="btn-outline ${rec.status === 'present' ? 'btn-success' : ''}">✓ حاضر</button>
+          <button type="button" id="att-btn-absent" onclick="selectAttStatus('absent')" class="btn-outline ${rec.status === 'absent' ? 'btn-danger' : ''}">✕ غایب</button>
+          <button type="button" id="att-btn-late" onclick="selectAttStatus('late')" class="btn-outline ${rec.status === 'late' ? 'btn-warning' : ''}">◷ تأخیر</button>
+          <button type="button" id="att-btn-excused" onclick="selectAttStatus('excused')" class="btn-outline ${rec.status === 'excused' ? 'btn-soft' : ''}">* غیبت موجه</button>
+        </div>
+      </div>
+      ${scoreInputHtml}
+      <div class="flex-between" style="margin-top:14px;">
+        <button type="button" onclick="clearSessionCell('${sessionId}', '${studentId}')" class="btn-danger btn-sm">پاک کردن کامل</button>
+        <div class="flex-gap">
+          <button type="button" onclick="closeGlobalModal()" class="btn-outline">انصراف</button>
+          <button type="button" onclick="saveSessionCell('${sessionId}', '${studentId}')" class="btn-primary">ذخیره</button>
+        </div>
+      </div>
+    `);
+  }
+
+  function selectAttStatus(status) {
+    document.getElementById("sc-att-status").value = status;
+    const map = { present: "btn-success", absent: "btn-danger", late: "btn-warning", excused: "btn-soft" };
+    ["present", "absent", "late", "excused"].forEach(st => {
+      const btn = document.getElementById(`att-btn-${st}`);
+      btn.className = st === status ? map[st] : "btn-outline";
+    });
+  }
+
+  function selectDescChoice(hiddenId, btnPrefix, lvl) {
+    const inp = document.getElementById(hiddenId);
+    const already = Number(inp.value) === lvl;
+    inp.value = already ? "" : String(lvl);
+    [4, 3, 2, 1].forEach(n => {
+      const b = document.getElementById(`${btnPrefix}${n}`);
+      if (b) b.className = `desc-choice-btn ${!already && n === lvl ? `selected-${n}` : ""}`;
+    });
+  }
+
+  async function saveSessionCell(sessionId, studentId) {
+    const isElem = activeClass.education_level === "elementary";
+    const status = document.getElementById("sc-att-status").value || null;
+    let classScore = null;
+    let maxScore = isElem ? 4 : 20;
+
+    if (isElem) {
+      const raw = document.getElementById("sc-desc-val").value;
+      if (raw) classScore = Number(raw);
+    } else {
+      const raw = toLatinDigits(document.getElementById("sc-num-val").value).trim();
+      maxScore = parseFloat(toLatinDigits(document.getElementById("sc-max-val").value)) || 20;
+      if (raw !== "") classScore = parseFloat(raw);
+    }
+
+    try {
+      await sbRest("gb_attendance?on_conflict=session_id,student_id", {
+        method: "POST",
+        headers: { "Prefer": "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify({
+          session_id: sessionId,
+          student_id: studentId,
+          status,
+          class_score: classScore,
+          max_score: maxScore,
+          updated_at: new Date().toISOString()
+        })
+      });
+      closeGlobalModal();
+      await reloadActiveClassData();
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  async function clearSessionCell(sessionId, studentId) {
+    try {
+      await sbRest(`gb_attendance?session_id=eq.${sessionId}&student_id=eq.${studentId}`, { method: "DELETE" });
+      closeGlobalModal();
+      await reloadActiveClassData();
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  // ثبت تکی نمره در ستون ارزیابی (فعالیت، تکلیف، آزمون)
+  function openGradeCellModal(evalId, studentId) {
+    if (!checkTeacherAccountUsable()) return;
+    const ev = classEvaluations.find(e => e.id === evalId);
+    const stu = classStudents.find(s => s.id === studentId);
+    if (!ev || !stu) return;
+
+    const isElem = activeClass.education_level === "elementary";
+    const g = classGradesMap.get(`${evalId}_${studentId}`) || {};
+
+    let scoreHtml = "";
+    if (isElem) {
+      const cur = g.score ? Math.round(Number(g.score)) : 0;
+      scoreHtml = `
+        <label>سطح ارزشیابی توصیفی:</label>
+        <input type="hidden" id="gc-desc-val" value="${cur || ""}" />
+        <div class="desc-choice-grid">
+          ${[4, 3, 2, 1].map(lvl => `
+            <button type="button" id="gc-desc-btn-${lvl}" onclick="selectDescChoice('gc-desc-val', 'gc-desc-btn-', ${lvl})" class="desc-choice-btn ${cur === lvl ? `selected-${lvl}` : ""}">${DESC_LEVELS[lvl].label}</button>
+          `).join("")}
+        </div>
+      `;
+    } else {
+      scoreHtml = `
+        <div class="field">
+          <label>نمره (از ${toLatinDigits(ev.max_score)})</label>
+          <input type="number" id="gc-num-val" step="0.25" min="0" value="${g.score !== null && g.score !== undefined ? toLatinDigits(g.score) : ""}" />
+        </div>
+      `;
+    }
+
+    openGlobalModal(`${ev.title} — ${stu.full_name}`, `
+      ${scoreHtml}
+      <div class="grid-2">
+        <div class="field">
+          <label>تاریخ انجام (شمسی - اختیاری)</label>
+          <input type="text" id="gc-date" class="ltr" style="text-align:center;" value="${escapeHtml(g.done_date_shamsi || ev.eval_date_shamsi)}" />
+        </div>
+        <div class="field">
+          <label>نحوه انجام</label>
+          <select id="gc-mode">
+            <option value="in_person" ${(g.delivery_mode || ev.mode) === "in_person" ? "selected" : ""}>حضوری</option>
+            <option value="online" ${(g.delivery_mode || ev.mode) === "online" ? "selected" : ""}>آنلاین</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex-between" style="margin-top:12px;">
+        <button type="button" onclick="clearGradeCell('${evalId}', '${studentId}')" class="btn-danger btn-sm">پاک کردن نمره</button>
+        <div class="flex-gap">
+          <button type="button" onclick="closeGlobalModal()" class="btn-outline">انصراف</button>
+          <button type="button" onclick="saveGradeCell('${evalId}', '${studentId}')" class="btn-primary">ذخیره نمره</button>
+        </div>
+      </div>
+    `);
+  }
+
+  async function saveGradeCell(evalId, studentId) {
+    const isElem = activeClass.education_level === "elementary";
+    let score = null;
+    if (isElem) {
+      const raw = document.getElementById("gc-desc-val").value;
+      if (raw) score = Number(raw);
+    } else {
+      const raw = toLatinDigits(document.getElementById("gc-num-val").value).trim();
+      if (raw !== "") score = parseFloat(raw);
+    }
+    const doneDate = toLatinDigits(document.getElementById("gc-date").value).trim() || null;
+    const deliveryMode = document.getElementById("gc-mode").value;
+
+    try {
+      await sbRest("gb_grades?on_conflict=evaluation_id,student_id", {
+        method: "POST",
+        headers: { "Prefer": "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify({
+          evaluation_id: evalId,
+          student_id: studentId,
+          score,
+          done_date_shamsi: doneDate,
+          delivery_mode: deliveryMode,
+          updated_at: new Date().toISOString()
+        })
+      });
+      closeGlobalModal();
+      await reloadActiveClassData();
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  async function clearGradeCell(evalId, studentId) {
+    try {
+      await sbRest(`gb_grades?evaluation_id=eq.${evalId}&student_id=eq.${studentId}`, { method: "DELETE" });
+      closeGlobalModal();
+      await reloadActiveClassData();
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  // ==================== افزودن ستون ارزیابی و ثبت/کپی‌پیست یکجای نمرات ====================
+  function openAddEvalModal() {
+    if (!checkTeacherAccountUsable()) return;
+    const maxCols = currentPlan ? currentPlan.max_columns_per_class : 12;
+    if (classEvaluations.length >= maxCols) {
+      alert(`سقف تعداد ستون‌های ارزیابی در پلن فعلی شما (${maxCols} ستون) تکمیل شده است.`);
+      return;
+    }
+    const isElem = activeClass.education_level === "elementary";
+    openGlobalModal("افزودن ستون ارزیابی جدید", `
+      <div class="field">
+        <label>نوع ارزیابی</label>
+        <div class="grid-3">
+          <button type="button" id="ev-cat-activity" onclick="selectEvalCat('activity')" class="btn-soft">فعالیت کلاسی</button>
+          <button type="button" id="ev-cat-homework" onclick="selectEvalCat('homework')" class="btn-outline">تکلیف</button>
+          <button type="button" id="ev-cat-exam" onclick="selectEvalCat('exam')" class="btn-outline">آزمون</button>
+        </div>
+        <input type="hidden" id="m-ev-cat" value="activity" />
+      </div>
+      <div class="field">
+        <label>عنوان ستون</label>
+        <input type="text" id="m-ev-title" placeholder="مثلاً: تحقیق فصل اول / آزمون میان‌ترم" />
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>تاریخ شمسی</label>
+          <input type="text" id="m-ev-date" class="ltr" style="text-align:center;" value="${getTodayShamsiStr()}" />
+        </div>
+        <div class="field ${isElem ? 'hidden' : ''}">
+          <label>نمره حداکثر</label>
+          <input type="number" id="m-ev-max" step="0.5" min="1" value="20" />
+        </div>
+      </div>
+      <div class="field">
+        <label>نوع برگزاری</label>
+        <select id="m-ev-mode">
+          <option value="in_person">حضوری</option>
+          <option value="online">آنلاین</option>
+        </select>
+      </div>
+      <div class="flex-between">
+        <button type="button" onclick="closeGlobalModal()" class="btn-outline">انصراف</button>
+        <button type="button" onclick="submitCreateEvaluation()" class="btn-primary">افزودن ستون</button>
+      </div>
+    `);
+  }
+
+  function selectEvalCat(cat) {
+    document.getElementById("m-ev-cat").value = cat;
+    ["activity", "homework", "exam"].forEach(c => {
+      document.getElementById(`ev-cat-${c}`).className = c === cat ? "btn-soft" : "btn-outline";
+    });
+  }
+
+  async function submitCreateEvaluation() {
+    const cat = document.getElementById("m-ev-cat").value;
+    const title = document.getElementById("m-ev-title").value.trim();
+    const dateStr = toLatinDigits(document.getElementById("m-ev-date").value).trim();
+    const isElem = activeClass.education_level === "elementary";
+    const maxScore = isElem ? 4 : (parseFloat(toLatinDigits(document.getElementById("m-ev-max").value)) || 20);
+    const mode = document.getElementById("m-ev-mode").value;
+
+    if (!title || !dateStr) { alert("عنوان و تاریخ شمسی الزامی است."); return; }
+
+    try {
+      await sbRest("gb_evaluations", {
+        method: "POST",
+        headers: { "Prefer": "return=minimal" },
+        body: JSON.stringify({
+          class_id: activeClass.id,
+          teacher_id: authSession.user.id,
+          category: cat,
+          title,
+          eval_date_shamsi: dateStr,
+          month_key: getMonthKeyFromShamsi(dateStr),
+          max_score: maxScore,
+          mode
+        })
+      });
+      closeGlobalModal();
+      await reloadActiveClassData();
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  // پنجره عملیات روی یک ستون ارزیابی (ثبت یکجا + کپی‌پیست از سامانه آزمون + حذف ستون)
+  function openEvalColumnActionsModal(evalId) {
+    if (!checkTeacherAccountUsable()) return;
+    const ev = classEvaluations.find(e => e.id === evalId);
+    if (!ev) return;
+
+    const isElem = activeClass.education_level === "elementary";
+    const allowBulk = !currentPlan || currentPlan.allow_bulk_import !== false;
+
+    const rowsHtml = classStudents.map(stu => {
+      const g = classGradesMap.get(`${evalId}_${stu.id}`);
+      const curVal = g && g.score !== null && g.score !== undefined ? g.score : "";
+      if (isElem) {
+        return `
+          <div class="flex-between" style="padding:7px 0; border-bottom:1px solid var(--border);">
+            <span style="font-size:13px; font-weight:600;">${escapeHtml(stu.full_name)}</span>
+            <select class="bulk-ev-input" data-sid="${stu.id}" style="width:175px; padding:6px 8px; font-size:12.5px;">
+              <option value="">— بدون ثبت —</option>
+              <option value="4" ${Number(curVal) === 4 ? "selected" : ""}>خیلی خوب</option>
+              <option value="3" ${Number(curVal) === 3 ? "selected" : ""}>خوب</option>
+              <option value="2" ${Number(curVal) === 2 ? "selected" : ""}>قابل قبول</option>
+              <option value="1" ${Number(curVal) === 1 ? "selected" : ""}>نیازمند تلاش بیشتر</option>
+            </select>
+          </div>
+        `;
+      }
+      return `
+        <div class="flex-between" style="padding:7px 0; border-bottom:1px solid var(--border);">
+          <span style="font-size:13px; font-weight:600;">${escapeHtml(stu.full_name)}</span>
+          <input type="number" step="0.25" min="0" class="bulk-ev-input" data-sid="${stu.id}" value="${curVal !== "" ? toLatinDigits(curVal) : ""}" placeholder="از ${toLatinDigits(ev.max_score)}" style="width:105px; padding:6px 8px; text-align:center;" />
+        </div>
+      `;
+    }).join("");
+
+    const pasteBoxHtml = allowBulk ? `
+      <div style="background:var(--primary-soft); border:1px solid var(--primary-border); border-radius:12px; padding:10px 12px; margin-bottom:12px;">
+        <div style="font-size:12px; font-weight:700; color:var(--primary-text); margin-bottom:5px;">چسباندن یکجای نمرات (از اکسل یا خروجی سامانه آزمون):</div>
+        <textarea id="bulk-paste-grades-txt" rows="3" dir="auto" placeholder="هر خط: نام دانش‌آموز - نمره (مثلاً: سارا محمدی - 19.5 یا خیلی خوب)"></textarea>
+        <button type="button" onclick="parsePastedGradesIntoInputs(${isElem})" class="btn-soft btn-sm" style="margin-top:6px;">اعمال متن در کادرهای پایین</button>
+      </div>
+    ` : "";
+
+    openGlobalModal(`مدیریت و ثبت یکجا: ${ev.title}`, `
+      ${pasteBoxHtml}
+      <div style="max-height:42vh; overflow-y:auto; margin-bottom:14px; padding-left:4px;">
+        ${rowsHtml}
+      </div>
+      <div class="flex-between">
+        <button type="button" onclick="deleteEvaluationColumn('${ev.id}', '${escapeHtml(ev.title)}')" class="btn-danger btn-sm">حذف کامل ستون</button>
+        <div class="flex-gap">
+          <button type="button" onclick="closeGlobalModal()" class="btn-outline">انصراف</button>
+          <button type="button" onclick="saveBulkEvaluationGrades('${ev.id}')" class="btn-primary">ذخیره یکجای نمرات</button>
+        </div>
+      </div>
+    `);
+  }
+
+  function parsePastedGradesIntoInputs(isElem) {
+    const raw = document.getElementById("bulk-paste-grades-txt").value.trim();
+    if (!raw) return;
+
+    const lines = raw.split("\n").map(l => l.trim()).filter(Boolean);
+    const inputs = document.querySelectorAll(".bulk-ev-input");
+    let matched = 0;
+
+    lines.forEach(line => {
+      const cleanLine = line.replace(/^\|+|\|+$/g, "").trim();
+      const parts = cleanLine.split(/[\t\|،,:\-–]+/).map(p => p.trim()).filter(Boolean);
+      if (parts.length < 2) return;
+
+      const namePart = normalizeFa(parts[0]).replace(/\s+/g, "");
+      const valPartRaw = normalizeFa(parts[parts.length - 1]);
+
+      let parsedScore = null;
+      if (isElem) {
+        if (valPartRaw.includes("خیلی خوب") || valPartRaw === "4") parsedScore = "4";
+        else if (valPartRaw.includes("خوب") || valPartRaw === "3") parsedScore = "3";
+        else if (valPartRaw.includes("قابل قبول") || valPartRaw === "2") parsedScore = "2";
+        else if (valPartRaw.includes("تلاش") || valPartRaw === "1") parsedScore = "1";
+      } else {
+        const m = toLatinDigits(valPartRaw).match(/(\d+(?:\.\d+)?)/);
+        if (m) parsedScore = m[1];
+      }
+
+      if (parsedScore === null) return;
+
+      classStudents.forEach((stu, idx) => {
+        const sKey = normalizeFa(stu.full_name).replace(/\s+/g, "");
+        if (sKey === namePart || sKey.includes(namePart) || namePart.includes(sKey)) {
+          if (inputs[idx]) {
+            inputs[idx].value = parsedScore;
+            matched++;
+          }
+        }
+      });
+    });
+
+    alert(`${matched} نمره شناسایی و در کادرها قرار گرفت. برای ثبت نهایی دکمه «ذخیره یکجای نمرات» را بزنید.`);
+  }
+
+  async function saveBulkEvaluationGrades(evalId) {
+    const ev = classEvaluations.find(e => e.id === evalId);
+    const inputs = document.querySelectorAll(".bulk-ev-input");
+    const upserts = [];
+
+    inputs.forEach(inp => {
+      const sid = inp.dataset.sid;
+      const valStr = toLatinDigits(inp.value).trim();
+      if (valStr !== "") {
+        upserts.push({
+          evaluation_id: evalId,
+          student_id: sid,
+          score: parseFloat(valStr),
+          done_date_shamsi: ev ? ev.eval_date_shamsi : null,
+          delivery_mode: ev ? ev.mode : "in_person",
+          updated_at: new Date().toISOString()
+        });
+      }
+    });
+
+    if (upserts.length === 0) {
+      closeGlobalModal();
+      return;
+    }
+
+    try {
+      await sbRest("gb_grades?on_conflict=evaluation_id,student_id", {
+        method: "POST",
+        headers: { "Prefer": "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify(upserts)
+      });
+      closeGlobalModal();
+      await reloadActiveClassData();
+    } catch (e) {
+      alert("خطا در ذخیره یکجا: " + e.message);
+    }
+  }
+
+  async function deleteEvaluationColumn(evalId, title) {
+    if (!confirm(`آیا از حذف کامل ستون «${title}» و تمام نمرات ثبت‌شده در آن مطمئن هستید؟`)) return;
+    try {
+      await sbRest(`gb_evaluations?id=eq.${evalId}`, { method: "DELETE" });
+      closeGlobalModal();
+      await reloadActiveClassData();
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  // ثبت یکجای حضور و غیاب روی سرستون جلسه
+  function openBulkSessionModal(sessionId) {
+    if (!checkTeacherAccountUsable()) return;
+    const sess = classSessions.find(s => s.id === sessionId);
+    if (!sess) return;
+
+    const rowsHtml = classStudents.map(stu => {
+      const rec = classAttendanceMap.get(`${sessionId}_${stu.id}`);
+      const st = rec?.status || "present";
+      return `
+        <div class="flex-between" style="padding:7px 0; border-bottom:1px solid var(--border);">
+          <span style="font-size:13px; font-weight:600;">${escapeHtml(stu.full_name)}</span>
+          <select class="bulk-att-select" data-sid="${stu.id}" style="width:130px; padding:5px 8px; font-size:12.5px;">
+            <option value="present" ${st === "present" ? "selected" : ""}>✓ حاضر</option>
+            <option value="absent" ${st === "absent" ? "selected" : ""}>✕ غایب</option>
+            <option value="late" ${st === "late" ? "selected" : ""}>◷ تأخیر</option>
+            <option value="excused" ${st === "excused" ? "selected" : ""}>* غیبت موجه</option>
+          </select>
+        </div>
+      `;
+    }).join("");
+
+    openGlobalModal(`ثبت یکجای حضور و غیاب: ${sess.title}`, `
+      <div style="max-height:50vh; overflow-y:auto; margin-bottom:14px;">
+        ${rowsHtml}
+      </div>
+      <div class="flex-between">
+        <button type="button" onclick="closeGlobalModal()" class="btn-outline">انصراف</button>
+        <button type="button" onclick="saveBulkSessionAttendance('${sessionId}')" class="btn-primary">ذخیره حضور و غیاب همه</button>
+      </div>
+    `);
+  }
+
+  async function saveBulkSessionAttendance(sessionId) {
+    const selects = document.querySelectorAll(".bulk-att-select");
+    const upserts = [];
+    selects.forEach(sel => {
+      const sid = sel.dataset.sid;
+      const existing = classAttendanceMap.get(`${sessionId}_${sid}`) || {};
+      upserts.push({
+        session_id: sessionId,
+        student_id: sid,
+        status: sel.value,
+        class_score: existing.class_score ?? null,
+        max_score: existing.max_score ?? (activeClass.education_level === "elementary" ? 4 : 20),
+        updated_at: new Date().toISOString()
+      });
+    });
+    try {
+      await sbRest("gb_attendance?on_conflict=session_id,student_id", {
+        method: "POST",
+        headers: { "Prefer": "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify(upserts)
+      });
+      closeGlobalModal();
+      await reloadActiveClassData();
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  // پنجره جزئیات محاسبه شاخص ماهانه
+  function openMonthlyIndexModal(studentId, monthKey) {
+    const stu = classStudents.find(s => s.id === studentId);
+    if (!stu) return;
+    const isElem = activeClass.education_level === "elementary";
+    const res = computeStudentMonthlyIndex(studentId, monthKey);
+
+    let mainScoreHtml = `<div style="font-size:26px; font-weight:800; color:var(--text-muted);">—</div>`;
+    if (res.value !== null) {
+      if (isElem && res.descLevel) {
+        const dInfo = DESC_LEVELS[res.descLevel];
+        mainScoreHtml = `
+          <span class="badge ${dInfo.cls}" style="font-size:15px; padding:7px 16px;">${dInfo.label}</span>
+          <div style="font-size:12px; color:var(--text-muted); margin-top:6px;">میانگین عددی معادل: ${res.value} از 4</div>
+        `;
+      } else {
+        mainScoreHtml = `<div style="font-size:28px; font-weight:800; color:var(--cat-index);">${res.value} <span style="font-size:13px; color:var(--text-muted);">از 20</span></div>`;
+      }
+    }
+
+    const partsHtml = res.parts.map(p => {
+      const avgTxt = p.avg === null ? "—" : (isElem ? `${Math.round(p.avg * 10) / 10} از 4` : `${Math.round(p.avg * 10) / 10} از 20`);
+      const effW = res.effectiveWeights[p.key] || 0;
+      return `
+        <div class="flex-between" style="padding:9px 12px; border:1px solid var(--border); border-radius:10px; margin-bottom:7px;">
+          <strong>${p.label}</strong>
+          <div class="flex-gap" style="font-size:12.5px;">
+            <span>میانگین: <b>${avgTxt}</b></span>
+            <span class="badge badge-indigo">وزن موثر: ${effW}%</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    openGlobalModal(`شاخص ماهانه — ${formatShamsiMonthTitle(monthKey)}`, `
+      <div style="font-size:13px; color:var(--text-secondary); margin-bottom:10px;">دانش‌آموز: <strong>${escapeHtml(stu.full_name)}</strong></div>
+      <div style="background:var(--bg-page); border:1px solid var(--border); border-radius:14px; padding:16px; text-align:center; margin-bottom:14px;">
+        <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:4px;">نتیجه شاخص ماهانه</div>
+        ${mainScoreHtml}
+      </div>
+      <div style="font-size:12.5px; font-weight:700; margin-bottom:8px;">جزئیات محاسبه:</div>
+      ${partsHtml}
+    `);
+  }
+
+  // ==================== مدیریت جلسات و لینک/QR حضور و غیاب ====================
+  function openSessionsModal() {
+    if (!checkTeacherAccountUsable()) return;
+    const allowOnline = !currentPlan || currentPlan.allow_online_attendance !== false;
+
+    const listHtml = classSessions.length === 0
+      ? `<div style="font-size:13px; color:var(--text-muted); text-align:center; padding:16px;">هنوز جلسه‌ای ثبت نشده است.</div>`
+      : classSessions.map(sess => {
+          const isOpen = sess.attendance_active && (!sess.attendance_expires_at || new Date() < new Date(sess.attendance_expires_at));
+          const attUrl = `${window.location.origin}${window.location.pathname}?attend=${sess.attendance_token}`;
+          const qrImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(attUrl)}`;
+
+          let onlineControls = "";
+          if (allowOnline) {
+            if (isOpen) {
+              const minsLeft = sess.attendance_expires_at
+                ? Math.max(1, Math.ceil((new Date(sess.attendance_expires_at).getTime() - Date.now()) / 60000))
+                : 10;
+              onlineControls = `
+                <div style="background:var(--success-soft); border:1px solid #A7F3D0; border-radius:10px; padding:10px; margin-top:8px;">
+                  <div class="flex-between" style="font-size:12px; color:#065F46; margin-bottom:8px;">
+                    <strong>● حضور و غیاب آنلاین فعال است</strong>
+                    <span>حدود ${minsLeft} دقیقه باقی‌مانده</span>
+                  </div>
+                  <div class="flex-gap">
+                    <button type="button" onclick="navigator.clipboard.writeText('${attUrl}'); alert('لینک حضور و غیاب کپی شد')" class="btn-outline btn-sm">کپی لینک حضور</button>
+                    <button type="button" onclick="document.getElementById('qr-${sess.id}').classList.toggle('hidden')" class="btn-soft btn-sm">نمایش QR</button>
+                    <button type="button" onclick="toggleSessionOnlineAttendance('${sess.id}', false)" class="btn-danger btn-sm">غیرفعال کردن</button>
+                  </div>
+                  <div id="qr-${sess.id}" class="hidden" style="text-align:center; margin-top:10px;">
+                    <img src="${qrImgUrl}" alt="QR" style="border-radius:10px; border:1px solid var(--border);" />
+                  </div>
+                </div>
+              `;
+            } else {
+              onlineControls = `
+                <div class="flex-gap" style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);">
+                  <span style="font-size:12px;">بازه (دقیقه):</span>
+                  <select id="att-dur-${sess.id}" style="width:75px; padding:5px 8px; font-size:12.5px;">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="15">15</option>
+                    <option value="30">30</option>
+                  </select>
+                  <button type="button" onclick="toggleSessionOnlineAttendance('${sess.id}', true)" class="btn-success btn-sm">فعال‌کردن حضور آنلاین</button>
+                </div>
+              `;
+            }
+          }
+
+          return `
+            <div style="border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:10px;">
+              <div class="flex-between">
+                <div>
+                  <strong>${escapeHtml(sess.title)}</strong>
+                  <span class="badge ltr" style="margin-right:6px;">${escapeHtml(sess.session_date_shamsi)}</span>
+                  <span class="badge">${sess.mode === "online" ? "آنلاین" : "حضوری"}</span>
+                </div>
+                <button type="button" onclick="deleteSession('${sess.id}', '${escapeHtml(sess.title)}')" class="btn-danger btn-sm">حذف</button>
+              </div>
+              ${onlineControls}
+            </div>
+          `;
+        }).join("");
+
+    openGlobalModal(`مدیریت جلسات — ${activeClass.name}`, `
+      <div style="background:var(--bg-page); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:14px;">
+        <div style="font-size:12.5px; font-weight:700; margin-bottom:8px;">+ افزودن جلسه جدید</div>
+        <div class="grid-2">
+          <div class="field" style="margin:0;">
+            <label>عنوان جلسه</label>
+            <input type="text" id="m-sess-title" placeholder="مثلاً: جلسه اول - فصل 1" />
+          </div>
+          <div class="field" style="margin:0;">
+            <label>تاریخ شمسی</label>
+            <input type="text" id="m-sess-date" class="ltr" style="text-align:center;" value="${getTodayShamsiStr()}" />
+          </div>
+        </div>
+        <div class="flex-between" style="margin-top:8px;">
+          <select id="m-sess-mode" style="width:140px; padding:7px 10px; font-size:13px;">
+            <option value="in_person">حضوری</option>
+            <option value="online">آنلاین</option>
+          </select>
+          <button type="button" onclick="submitCreateSession()" class="btn-primary btn-sm">افزودن جلسه</button>
+        </div>
+      </div>
+      <div style="max-height:48vh; overflow-y:auto;">${listHtml}</div>
+    `);
+  }
+
+  async function submitCreateSession() {
+    const maxSess = currentPlan ? currentPlan.max_sessions_per_class : 15;
+    if (classSessions.length >= maxSess) {
+      alert(`سقف تعداد جلسات مجاز در پلن فعلی شما (${maxSess} جلسه) تکمیل شده است.`);
+      return;
+    }
+    const title = document.getElementById("m-sess-title").value.trim();
+    const dateStr = toLatinDigits(document.getElementById("m-sess-date").value).trim();
+    const mode = document.getElementById("m-sess-mode").value;
+    if (!title || !dateStr) { alert("عنوان و تاریخ جلسه الزامی است."); return; }
+
+    try {
+      await sbRest("gb_sessions", {
+        method: "POST",
+        headers: { "Prefer": "return=minimal" },
+        body: JSON.stringify({
+          class_id: activeClass.id,
+          teacher_id: authSession.user.id,
+          title,
+          session_date_shamsi: dateStr,
+          month_key: getMonthKeyFromShamsi(dateStr),
+          mode
+        })
+      });
+      await reloadActiveClassData();
+      openSessionsModal();
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  async function toggleSessionOnlineAttendance(sessionId, activate) {
+    let expiresAt = null;
+    if (activate) {
+      const mins = parseInt(document.getElementById(`att-dur-${sessionId}`).value, 10) || 10;
+      expiresAt = new Date(Date.now() + mins * 60000).toISOString();
+    }
+    try {
+      await sbRest(`gb_sessions?id=eq.${sessionId}`, {
+        method: "PATCH",
+        headers: { "Prefer": "return=minimal" },
+        body: JSON.stringify({
+          attendance_active: activate,
+          attendance_expires_at: expiresAt
+        })
+      });
+      await reloadActiveClassData();
+      openSessionsModal();
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  async function deleteSession(sessionId, title) {
+    if (!confirm(`آیا از حذف جلسه «${title}» مطمئن هستید؟`)) return;
+    try {
+      await sbRest(`gb_sessions?id=eq.${sessionId}`, { method: "DELETE" });
+      await reloadActiveClassData();
+      openSessionsModal();
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  // ==================== مدیریت دانش‌آموزان (تکی، یکجا، و نمایش کد ۵ رقمی خودکار) ====================
+  function openStudentsModal() {
+    if (!checkTeacherAccountUsable()) return;
+    const allowBulk = !currentPlan || currentPlan.allow_bulk_import !== false;
+
+    const listHtml = classStudents.length === 0
+      ? `<div style="font-size:13px; color:var(--text-muted); text-align:center; padding:12px;">دانش‌آموزی در این کلاس ثبت نشده است.</div>`
+      : classStudents.map((stu, idx) => `
+          <div class="flex-between" style="padding:8px 10px; border:1px solid var(--border); border-radius:10px; margin-bottom:6px; background:#fff;">
+            <div>
+              <strong style="font-size:13px;">${idx + 1}. ${escapeHtml(stu.full_name)}</strong>
+              <span class="badge badge-indigo ltr" style="margin-right:6px;">کد: ${escapeHtml(stu.student_code || "—")}</span>
+            </div>
+            <div class="flex-gap">
+              <button type="button" onclick="navigator.clipboard.writeText('${escapeHtml(stu.student_code || "")}'); alert('کد دانش‌آموز کپی شد')" class="btn-outline btn-sm" style="padding:4px 8px;">کپی کد</button>
+              <button type="button" onclick="removeStudentFromClass('${stu.linkId}', '${escapeHtml(stu.full_name)}')" class="btn-danger btn-sm" style="padding:4px 8px;">حذف</button>
+            </div>
+          </div>
+        `).join("");
+
+    const bulkSection = allowBulk ? `
+      <div style="background:var(--primary-soft); border:1px solid var(--primary-border); border-radius:12px; padding:11px; margin-bottom:12px;">
+        <div style="font-size:12.5px; font-weight:700; color:var(--primary-text); margin-bottom:4px;">ورود یکجای اسامی دانش‌آموزان (هر نفر در یک خط):</div>
+        <textarea id="m-bulk-stu-names" rows="3" placeholder="سارا محمدی&#10;زهرا کریمی&#10;فاطمه رضایی"></textarea>
+        <div style="font-size:11px; color:var(--text-secondary); margin:4px 0 6px;">برای هر دانش‌آموز به صورت خودکار یک کد اختصاصی ۵ رقمی ساخته می‌شود.</div>
+        <button type="button" onclick="submitBulkAddStudents()" class="btn-primary btn-sm">+ افزودن یکجا به کلاس</button>
+      </div>
+    ` : "";
+
+    openGlobalModal(`مدیریت دانش‌آموزان — ${activeClass.name} (${classStudents.length} نفر)`, `
+      <div class="flex-gap" style="margin-bottom:10px;">
+        <input type="text" id="m-single-stu-name" placeholder="نام و نام خانوادگی دانش‌آموز جدید..." style="flex:1;" onkeydown="if(event.key==='Enter') submitSingleAddStudent()" />
+        <button type="button" onclick="submitSingleAddStudent()" class="btn-primary btn-sm">+ افزودن</button>
+      </div>
+      ${bulkSection}
+      <div style="max-height:42vh; overflow-y:auto;">${listHtml}</div>
+    `);
+  }
+
+  async function submitSingleAddStudent() {
+    const name = document.getElementById("m-single-stu-name").value.trim();
+    if (!name) return;
+    await addStudentsBatchToClass([name]);
+  }
+
+  async function submitBulkAddStudents() {
+    const raw = document.getElementById("m-bulk-stu-names").value.trim();
+    if (!raw) return;
+    const names = raw.split("\n").map(l => l.trim()).filter(Boolean);
+    if (names.length === 0) return;
+    await addStudentsBatchToClass(names);
+  }
+
+  async function addStudentsBatchToClass(namesList) {
+    const maxStu = currentPlan ? currentPlan.max_students_per_class : 35;
+    if (classStudents.length + namesList.length > maxStu) {
+      alert(`سقف تعداد دانش‌آموز در هر کلاس برای پلن شما (${maxStu} نفر) رعایت نشده است.`);
+      return;
+    }
+
+    try {
+      const existingAll = await sbRest(`gb_students?teacher_id=eq.${authSession.user.id}`);
+      const existingMap = new Map((existingAll || []).map(s => [normalizeFa(s.full_name).replace(/\s+/g, ""), s]));
+
+      const toCreate = [];
+      const toLinkIds = [];
+
+      namesList.forEach(rawName => {
+        const cleanName = toLatinDigits(rawName).trim();
+        const key = normalizeFa(cleanName).replace(/\s+/g, "");
+        if (existingMap.has(key)) {
+          toLinkIds.push(existingMap.get(key).id);
+        } else {
+          toCreate.push({ teacher_id: authSession.user.id, full_name: cleanName });
+        }
+      });
+
+      if (toCreate.length > 0) {
+        const created = await sbRest("gb_students", {
+          method: "POST",
+          headers: { "Prefer": "return=representation" },
+          body: JSON.stringify(toCreate)
+        });
+        (created || []).forEach(c => toLinkIds.push(c.id));
+      }
+
+      const uniqueIds = [...new Set(toLinkIds)];
+      if (uniqueIds.length > 0) {
+        const linksPayload = uniqueIds.map(sid => ({
+          class_id: activeClass.id,
+          student_id: sid,
+          is_active: true
+        }));
+        await sbRest("gb_class_students?on_conflict=class_id,student_id", {
+          method: "POST",
+          headers: { "Prefer": "resolution=merge-duplicates,return=minimal" },
+          body: JSON.stringify(linksPayload)
+        });
+      }
+
+      await reloadActiveClassData();
+      openStudentsModal();
+    } catch (e) {
+      alert("خطا در افزودن دانش‌آموزان: " + e.message);
+    }
+  }
+
+  async function removeStudentFromClass(linkId, name) {
+    if (!confirm(`دانش‌آموز «${name}» از این کلاس حذف شود؟`)) return;
+    try {
+      await sbRest(`gb_class_students?id=eq.${linkId}`, { method: "DELETE" });
+      await reloadActiveClassData();
+      openStudentsModal();
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  // ==================== کنترل دسترسی پروفایل دانش‌آموزان (توسط معلم) ====================
+  function openPortalControlModal() {
+    if (!checkTeacherAccountUsable()) return;
+    if (currentPlan && currentPlan.allow_student_portal === false) {
+      alert("قابلیت «پروفایل آنلاین دانش‌آموزان» در پلن فعلی شما فعال نیست.");
+      return;
+    }
+
+    const portalUrl = `${window.location.origin}${window.location.pathname}?portal=${activeClass.portal_code}`;
+    const mode = activeClass.portal_mode || "hidden";
+
+    openGlobalModal(`تنظیمات پروفایل دانش‌آموزان — ${activeClass.name}`, `
+      <div class="alert-box alert-info">
+        <div style="margin-bottom:6px;">لینک اختصاصی پروفایل دانش‌آموزان این کلاس (کد کلاس: <strong class="ltr">${escapeHtml(activeClass.portal_code)}</strong>):</div>
+        <button type="button" onclick="navigator.clipboard.writeText('${portalUrl}'); alert('لینک پروفایل دانش‌آموزان کپی شد')" class="btn-soft btn-sm">کپی لینک ورود دانش‌آموزان</button>
+      </div>
+
+      <div class="field">
+        <label>وضعیت دسترسی دانش‌آموزان به پروفایل و نمرات خود</label>
+        <select id="m-portal-mode" onchange="document.getElementById('m-portal-sched-box').classList.toggle('hidden', this.value !== 'scheduled')">
+          <option value="hidden" ${mode === "hidden" ? "selected" : ""}>مخفی (غیرفعال برای دانش‌آموزان)</option>
+          <option value="published" ${mode === "published" ? "selected" : ""}>فعال (قابل مشاهده با نام و کد ۵ رقمی)</option>
+          <option value="scheduled" ${mode === "scheduled" ? "selected" : ""}>زمان‌بندی بازه‌ای (از تاریخ تا تاریخ)</option>
+        </select>
+      </div>
+
+      <div id="m-portal-sched-box" class="grid-2 ${mode === "scheduled" ? "" : "hidden"}" style="margin-bottom:12px;">
+        <div class="field" style="margin:0;">
+          <label>از تاریخ شمسی (اختیاری)</label>
+          <input type="text" id="m-portal-start" class="ltr" style="text-align:center;" value="${escapeHtml(activeClass.portal_start_shamsi || "")}" placeholder="1405/09/25" />
+        </div>
+        <div class="field" style="margin:0;">
+          <label>تا تاریخ شمسی (اختیاری)</label>
+          <input type="text" id="m-portal-end" class="ltr" style="text-align:center;" value="${escapeHtml(activeClass.portal_end_shamsi || "")}" placeholder="1405/09/30" />
+        </div>
+      </div>
+
+      <label class="toggle-row" for="m-portal-share-notes">
+        <div>
+          <div style="font-size:12.5px; font-weight:700;">نمایش یادداشت معلم در پروفایل دانش‌آموز</div>
+          <div style="font-size:11px; color:var(--text-muted);">در صورت خاموش بودن، یادداشت‌های شما فقط در پنل خودتان دیده می‌شوند.</div>
+        </div>
+        <span class="switch-wrap">
+          <input type="checkbox" id="m-portal-share-notes" ${activeClass.share_teacher_notes ? "checked" : ""} />
+          <span class="switch-slider"></span>
+        </span>
+      </label>
+
+      <div class="flex-between" style="margin-top:14px;">
+        <button type="button" onclick="closeGlobalModal()" class="btn-outline">انصراف</button>
+        <button type="button" onclick="savePortalControlSettings()" class="btn-primary">ذخیره تنظیمات پروفایل</button>
+      </div>
+    `);
+  }
+
+  async function savePortalControlSettings() {
+    const mode = document.getElementById("m-portal-mode").value;
+    const shareNotes = document.getElementById("m-portal-share-notes").checked;
+    let startShamsi = null, endShamsi = null, startAt = null, endAt = null;
+
+    if (mode === "scheduled") {
+      startShamsi = toLatinDigits(document.getElementById("m-portal-start").value).trim() || null;
+      endShamsi = toLatinDigits(document.getElementById("m-portal-end").value).trim() || null;
+      if (startShamsi) startAt = buildIranIsoTimestamp(startShamsi, "00:00");
+      if (endShamsi) endAt = buildIranIsoTimestamp(endShamsi, "23:59");
+    }
+
+    try {
+      await sbRest(`gb_classes?id=eq.${activeClass.id}`, {
+        method: "PATCH",
+        headers: { "Prefer": "return=minimal" },
+        body: JSON.stringify({
+          portal_mode: mode,
+          portal_start_shamsi: startShamsi,
+          portal_end_shamsi: endShamsi,
+          portal_start_at: startAt,
+          portal_end_at: endAt,
+          share_teacher_notes: shareNotes
+        })
+      });
+      Object.assign(activeClass, {
+        portal_mode: mode,
+        portal_start_shamsi: startShamsi,
+        portal_end_shamsi: endShamsi,
+        portal_start_at: startAt,
+        portal_end_at: endAt,
+        share_teacher_notes: shareNotes
+      });
+      closeGlobalModal();
+      alert("تنظیمات دسترسی پروفایل دانش‌آموزان ذخیره شد.");
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  // ==================== پروفایل دانش‌آموز (نمای معلم - تکمیل هر ۴ بخش) ====================
+  function populateProfileStudentSelect() {
+    const sel = document.getElementById("prof-student-select");
+    if (!sel) return;
+    if (classStudents.length === 0) {
+      sel.innerHTML = `<option value="">دانش‌آموزی وجود ندارد</option>`;
+      return;
+    }
+    sel.innerHTML = classStudents.map(s => `<option value="${s.id}">${escapeHtml(s.full_name)} (کد: ${escapeHtml(s.student_code)})</option>`).join("");
+  }
+
+  function jumpToStudentProfile(studentId) {
+    populateProfileStudentSelect();
+    document.getElementById("prof-student-select").value = studentId;
+    switchTeacherView("profile");
+  }
+
+  function renderTeacherStudentProfile() {
+    const body = document.getElementById("teacher-student-profile-body");
+    const sid = document.getElementById("prof-student-select").value;
+    const stu = classStudents.find(s => s.id === sid);
+    if (!stu || !activeClass) {
+      body.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted);">دانش‌آموزی انتخاب نشده است.</div>`;
+      return;
+    }
+
+    const isElem = activeClass.education_level === "elementary";
+
+    // 1. آمار حضور و غیاب
+    let presentCnt = 0, absentCnt = 0, lateCnt = 0, excusedCnt = 0;
+    const attRows = classSessions.map(sess => {
+      const rec = classAttendanceMap.get(`${sess.id}_${stu.id}`);
+      const st = rec?.status || null;
+      if (st === "present") presentCnt++;
+      else if (st === "absent") absentCnt++;
+      else if (st === "late") lateCnt++;
+      else if (st === "excused") excusedCnt++;
+
+      const stLabels = { present: "حاضر", absent: "غایب", late: "تأخیر", excused: "غیبت موجه" };
+      const stBadges = { present: "badge-green", absent: "badge-red", late: "badge-amber", excused: "badge-blue" };
+      return `
+        <div class="flex-between" style="padding:7px 0; border-bottom:1px solid var(--border); font-size:12.5px;">
+          <span>${escapeHtml(sess.title)} <span class="ltr" style="color:var(--text-muted);">(${escapeHtml(sess.session_date_shamsi)})</span></span>
+          ${st ? `<span class="badge ${stBadges[st]}">${stLabels[st]}</span>` : `<span style="color:var(--text-muted);">—</span>`}
+        </div>
+      `;
+    }).join("");
+
+    // 2. جدول نمرات کامل
+    const gradesRows = classEvaluations.map(ev => {
+      const g = classGradesMap.get(`${ev.id}_${stu.id}`);
+      const catNames = { exam: "آزمون", activity: "فعالیت", homework: "تکلیف" };
+      return `
+        <div class="flex-between" style="padding:7px 0; border-bottom:1px solid var(--border); font-size:12.5px;">
+          <div>
+            <strong>${escapeHtml(ev.title)}</strong>
+            <span class="badge" style="margin-right:5px;">${catNames[ev.category] || ev.category}</span>
+          </div>
+          <div>${formatCellScoreHtml(g?.score, ev.max_score, isElem)}</div>
+        </div>
+      `;
+    }).join("");
+
+    // 3. نمودار پیشرفت ماهانه
+    const monthKeys = [...new Set([...classSessions.map(s => s.month_key), ...classEvaluations.map(e => e.month_key)])].sort();
+    const chartBars = monthKeys.map(mk => {
+      const idx = computeStudentMonthlyIndex(stu.id, mk);
+      if (idx.value === null) return "";
+      const maxScale = isElem ? 4 : 20;
+      const pct = Math.round((idx.value / maxScale) * 100);
+      const valLabel = isElem && idx.descLevel ? DESC_LEVELS[idx.descLevel].label : `${idx.value} از 20`;
+      return `
+        <div style="margin-bottom:10px;">
+          <div class="flex-between" style="font-size:12px; margin-bottom:3px;">
+            <span>${escapeHtml(formatShamsiMonthTitle(mk))}</span>
+            <strong>${valLabel}</strong>
+          </div>
+          <div style="height:9px; background:var(--surface-muted); border-radius:99px; overflow:hidden;">
+            <div style="width:${pct}%; height:100%; background:var(--primary);"></div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    body.innerHTML = `
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-bottom:10px;">نمرات ارزیابی‌ها</h3>
+          ${gradesRows || `<div style="font-size:12.5px; color:var(--text-muted);">نمره‌ای ثبت نشده است.</div>`}
+        </div>
+
+        <div class="card">
+          <div class="flex-between" style="margin-bottom:10px;">
+            <h3 style="margin:0;">حضور و غیاب</h3>
+            <div class="flex-gap">
+              <span class="badge badge-green">حاضر: ${presentCnt}</span>
+              <span class="badge badge-red">غایب: ${absentCnt}</span>
+              <span class="badge badge-amber">تأخیر: ${lateCnt}</span>
+            </div>
+          </div>
+          ${attRows || `<div style="font-size:12.5px; color:var(--text-muted);">جلسه‌ای ثبت نشده است.</div>`}
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:10px;">نمودار شاخص ماهانه</h3>
+          ${chartBars || `<div style="font-size:12.5px; color:var(--text-muted);">داده‌ای برای رسم نمودار وجود ندارد.</div>`}
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:8px;">یادداشت‌های معلم درباره دانش‌آموز</h3>
+          <textarea id="prof-stu-note-txt" rows="4" placeholder="یادداشت تربیتی یا آموزشی خود را اینجا بنویسید...">${escapeHtml(stu.teacher_notes || "")}</textarea>
+          <button type="button" onclick="saveStudentTeacherNote('${stu.id}')" class="btn-primary btn-sm" style="margin-top:8px;">ذخیره یادداشت</button>
+        </div>
+      </div>
+    `;
+  }
+
+  async function saveStudentTeacherNote(studentId) {
+    const note = document.getElementById("prof-stu-note-txt").value.trim();
+    try {
+      await sbRest(`gb_students?id=eq.${studentId}`, {
+        method: "PATCH",
+        headers: { "Prefer": "return=minimal" },
+        body: JSON.stringify({ teacher_notes: note || null })
+      });
+      const stu = classStudents.find(s => s.id === studentId);
+      if (stu) stu.teacher_notes = note;
+      alert("یادداشت ذخیره شد.");
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  // ==================== گزارش آماری کلاس و خروجی اکسل ====================
+  function renderClassAnalyticsReport() {
+    if (!activeClass) return;
+    document.getElementById("rep-class-subtitle").innerText = `${activeClass.name} | ${classStudents.length} دانش‌آموز`;
+    const body = document.getElementById("class-report-body");
+    const isElem = activeClass.education_level === "elementary";
+
+    if (classStudents.length === 0) {
+      body.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted);">دانش‌آموزی برای تحلیل ثبت نشده است.</div>`;
+      return;
+    }
+
+    const monthKeys = [...new Set([...classSessions.map(s => s.month_key), ...classEvaluations.map(e => e.month_key)])].sort();
+    const latestMonth = monthKeys[monthKeys.length - 1];
+
+    let sumIdx = 0, cntIdx = 0;
+    const attentionList = [];
+
+    classStudents.forEach(stu => {
+      const absents = classSessions.filter(s => classAttendanceMap.get(`${s.id}_${stu.id}`)?.status === "absent").length;
+      const idxRes = latestMonth ? computeStudentMonthlyIndex(stu.id, latestMonth) : { value: null, descLevel: null };
+      if (idxRes.value !== null) {
+        sumIdx += idxRes.value;
+        cntIdx++;
+      }
+      const isLow = idxRes.value !== null && (isElem ? idxRes.descLevel <= 2 : idxRes.value < 12);
+      if (absents >= 2 || isLow) {
+        attentionList.push({
+          name: stu.full_name,
+          absents,
+          idxTxt: idxRes.value === null ? "—" : (isElem ? DESC_LEVELS[idxRes.descLevel].label : `${idxRes.value} از 20`)
+        });
+      }
+    });
+
+    const classAvg = cntIdx > 0 ? Math.round((sumIdx / cntIdx) * 100) / 100 : null;
+    const avgDisplay = classAvg === null ? "—" : (isElem ? `${classAvg} از 4` : `${classAvg} از 20`);
+
+    body.innerHTML = `
+      <div class="kpi-strip">
+        <div class="kpi-box"><div class="kpi-val">${classStudents.length}</div><div class="kpi-lbl">تعداد دانش‌آموزان</div></div>
+        <div class="kpi-box"><div class="kpi-val">${classSessions.length}</div><div class="kpi-lbl">جلسات برگزارشده</div></div>
+        <div class="kpi-box"><div class="kpi-val">${classEvaluations.length}</div><div class="kpi-lbl">ستون‌های ارزیابی</div></div>
+        <div class="kpi-box"><div class="kpi-val">${avgDisplay}</div><div class="kpi-lbl">میانگین آخرین شاخص</div></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:10px;">دانش‌آموزان نیازمند توجه (غیبت متعدد یا افت شاخص)</h3>
+        ${attentionList.length === 0
+          ? `<div style="font-size:13px; color:var(--success);">وضعیت تمام دانش‌آموزان کلاس مطلوب است.</div>`
+          : attentionList.map(item => `
+              <div class="flex-between" style="padding:8px 0; border-bottom:1px solid var(--border); font-size:13px;">
+                <strong>${escapeHtml(item.name)}</strong>
+                <div class="flex-gap">
+                  <span class="badge badge-red">غیبت: ${item.absents}</span>
+                  <span class="badge badge-amber">شاخص: ${item.idxTxt}</span>
+                </div>
+              </div>
+            `).join("")
+        }
+      </div>
+    `;
+  }
+
+  function exportClassGradebookCSV() {
+    if (currentPlan && currentPlan.allow_export_analytics === false) {
+      alert("قابلیت خروجی اکسل در پلن فعلی شما فعال نیست.");
+      return;
+    }
+    if (!activeClass || classStudents.length === 0) return;
+
+    const isElem = activeClass.education_level === "elementary";
+    const monthKeys = [...new Set([...classSessions.map(s => s.month_key), ...classEvaluations.map(e => e.month_key)])].sort();
+
+    let csv = "\uFEFF";
+    const headers = [
+      "نام دانش‌آموز",
+      "کد اختصاصی",
+      ...classSessions.map(s => `${s.title} (${s.session_date_shamsi})`),
+      ...classEvaluations.map(e => `${e.title} (${e.eval_date_shamsi})`),
+      ...monthKeys.map(mk => `شاخص ${formatShamsiMonthTitle(mk)}`)
+    ];
+    csv += headers.join(",") + "\n";
+
+    classStudents.forEach(stu => {
+      const row = [
+        `"${stu.full_name.replace(/"/g, '""')}"`,
+        `"${toLatinDigits(stu.student_code || "")}"`,
+        ...classSessions.map(s => {
+          const rec = classAttendanceMap.get(`${s.id}_${stu.id}`);
+          if (!rec) return "";
+          const sc = rec.class_score !== null && rec.class_score !== undefined
+            ? (isElem ? DESC_LEVELS[Math.round(rec.class_score)]?.label : toLatinDigits(rec.class_score))
+            : "";
+          return `"${rec.status || ""} ${sc}".trim()`;
+        }),
+        ...classEvaluations.map(ev => {
+          const g = classGradesMap.get(`${ev.id}_${stu.id}`);
+          if (!g || g.score === null || g.score === undefined) return "";
+          return isElem ? `"${DESC_LEVELS[Math.round(g.score)]?.label || ""}"` : toLatinDigits(g.score);
+        }),
+        ...monthKeys.map(mk => {
+          const idx = computeStudentMonthlyIndex(stu.id, mk);
+          if (idx.value === null) return "";
+          return isElem ? `"${DESC_LEVELS[idx.descLevel]?.label || ""}"` : toLatinDigits(idx.value);
+        })
+      ];
+      csv += row.join(",") + "\n";
+    });
+
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${activeClass.name}_gradebook.csv`;
+    a.click();
+  }
+
+  // ==================== تنظیمات معلم و فعال‌سازی مدیریت کل ====================
+  async function saveTeacherProfileSettings() {
+    const fullName = document.getElementById("set-full-name").value.trim();
+    const level = document.getElementById("set-edu-level").value;
+    if (!fullName) return;
+    try {
+      await sbRest(`gb_profiles?id=eq.${authSession.user.id}`, {
+        method: "PATCH",
+        headers: { "Prefer": "return=minimal" },
+        body: JSON.stringify({ full_name: fullName, education_level: level })
+      });
+      currentProfile.full_name = fullName;
+      currentProfile.education_level = level;
+      document.getElementById("sb-teacher-name").innerText = fullName;
+      alert("مشخصات شما بروزرسانی شد.");
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  async function saveIndexWeightsSettings() {
+    const wExam = parseFloat(toLatinDigits(document.getElementById("set-w-exam").value)) || 0;
+    const wQuiz = parseFloat(toLatinDigits(document.getElementById("set-w-quiz").value)) || 0;
+    const wAct = parseFloat(toLatinDigits(document.getElementById("set-w-act").value)) || 0;
+    const norm = document.getElementById("set-w-normalize").checked;
+
+    if (Math.round(wExam + wQuiz + wAct) !== 100) {
+      alert("مجموع وزن‌های آزمون، پرسش کلاسی و فعالیت باید دقیقاً برابر با 100 درصد باشد.");
+      return;
+    }
+
+    const weightsObj = { exam: wExam, class_quiz: wQuiz, activity: wAct, normalize_missing: norm };
+    try {
+      await sbRest(`gb_profiles?id=eq.${authSession.user.id}`, {
+        method: "PATCH",
+        headers: { "Prefer": "return=minimal" },
+        body: JSON.stringify({ index_weights: weightsObj })
+      });
+      currentProfile.index_weights = weightsObj;
+      if (activeClass) renderGradebookMatrix();
+      alert("وزن‌های محاسبه شاخص ماهانه ذخیره شد.");
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  async function changeAccountPassword() {
+    const p1 = document.getElementById("set-new-pass").value;
+    const p2 = document.getElementById("set-new-pass2").value;
+    if (p1.length < 6 || p1 !== p2) {
+      alert("رمز عبور جدید باید حداقل 6 کاراکتر باشد و با تکرار آن مطابقت داشته باشد.");
+      return;
+    }
+    try {
+      await sbAuthFetch("user", { password: p1 }, "PUT");
+      document.getElementById("set-new-pass").value = "";
+      document.getElementById("set-new-pass2").value = "";
+      alert("رمز عبور شما با موفقیت تغییر یافت.");
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  async function openAdminActivationPrompt() {
+    if (currentProfile.role === "admin") {
+      switchWorkspaceMode("admin");
+      return;
+    }
+    const masterKey = prompt("رمز مادر مدیریت کل سامانه را وارد کنید:");
+    if (!masterKey) return;
+    try {
+      const ok = await sbRest("rpc/activate_gb_admin", {
+        method: "POST",
+        body: JSON.stringify({ p_master_key: masterKey.trim() })
+      });
+      if (ok === true) {
+        currentProfile.role = "admin";
+        document.getElementById("btn-go-admin-sidebar").classList.remove("hidden");
+        document.getElementById("btn-go-admin-mob").classList.remove("hidden");
+        alert("دسترسی مدیریت کل برای حساب شما فعال شد.");
+        switchWorkspaceMode("admin");
+      } else {
+        alert("رمز مادر اشتباه است.");
+      }
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  // ==================== 5. منطق کامل پنل مدیریت کل (Super Admin) ====================
+  function switchAdminView(view) {
+    ["teachers", "plans", "announcements", "security"].forEach(v => {
+      document.getElementById(`aview-${v}`).classList.toggle("hidden", v !== view);
+      document.getElementById(`asnav-${v}`)?.classList.toggle("active", v === view);
+      document.getElementById(`abnav-${v}`)?.classList.toggle("active", v === view);
+    });
+    if (view === "security" && authSession?.user) {
+      document.getElementById("adm-current-email").innerText = authSession.user.email || "";
+    }
+  }
+
+  async function loadSuperAdminDashboard() {
+    try {
+      const [teachers, plans, classes, students, anns, attRefs, grdRefs] = await Promise.all([
+        sbRest("gb_profiles?order=created_at.desc"),
+        sbRest("gb_plans?order=max_classes.asc"),
+        sbRest("gb_classes?select=id,teacher_id,name,subject,education_level,portal_code,portal_mode"),
+        sbRest("gb_students?select=id,teacher_id,full_name,student_code"),
+        sbRest("gb_announcements?order=created_at.desc"),
+        sbRest("gb_attendance?select=id"),
+        sbRest("gb_grades?select=id")
+      ]);
+
+      adminDataCache = {
+        teachers: teachers || [],
+        plans: plans || [],
+        classes: classes || [],
+        students: students || [],
+        announcements: anns || [],
+        attendanceCount: (attRefs || []).length,
+        gradesCount: (grdRefs || []).length
+      };
+
+      document.getElementById("adm-kpi-teachers").innerText = adminDataCache.teachers.length;
+      document.getElementById("adm-kpi-classes").innerText = adminDataCache.classes.length;
+      document.getElementById("adm-kpi-students").innerText = adminDataCache.students.length;
+      document.getElementById("adm-kpi-grades").innerText = adminDataCache.attendanceCount + adminDataCache.gradesCount;
+
+      renderAdminTeachersCards();
+      renderAdminPlansList();
+      renderAdminAnnouncementsList();
+    } catch (e) {
+      alert("خطا در بارگذاری پنل مدیریت کل: " + e.message);
+    }
+  }
+
+  function renderAdminTeachersCards() {
+    const container = document.getElementById("adm-teachers-list");
+    const q = normalizeFa(document.getElementById("adm-teacher-search").value);
+    const list = adminDataCache.teachers.filter(t =>
+      !q || normalizeFa(t.full_name).includes(q) || normalizeFa(t.email).includes(q)
+    );
+
+    if (list.length === 0) {
+      container.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:13px;">معلمی یافت نشد.</div>`;
+      return;
+    }
+
+    container.innerHTML = list.map(t => {
+      const tClasses = adminDataCache.classes.filter(c => c.teacher_id === t.id);
+      const tStudents = adminDataCache.students.filter(s => s.teacher_id === t.id);
+      const expired = t.expires_at && new Date() > new Date(t.expires_at);
+      const statusBadge = !t.is_active
+        ? `<span class="badge badge-red">معلق</span>`
+        : expired
+        ? `<span class="badge badge-amber">منقضی</span>`
+        : `<span class="badge badge-green">فعال</span>`;
+
+      const planOptions = adminDataCache.plans.map(p =>
+        `<option value="${p.id}" ${t.plan_id === p.id ? "selected" : ""}>پلن: ${escapeHtml(p.name)}</option>`
+      ).join("");
+
+      return `
+        <div style="border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:10px; background:#fff;">
+          <div class="flex-between" style="margin-bottom:8px;">
+            <div class="flex-gap">
+              <strong style="font-size:14.5px;">${escapeHtml(t.full_name)}</strong>
+              <span class="badge ltr">${escapeHtml(t.email)}</span>
+              ${t.role === "admin" ? `<span class="badge badge-indigo">مدیر کل</span>` : ""}
+              ${statusBadge}
+            </div>
+            <div class="flex-gap" style="font-size:12px;">
+              <span class="badge">${tClasses.length} کلاس</span>
+              <span class="badge">${tStudents.length} دانش‌آموز</span>
+              <span class="badge badge-amber ltr">${t.expires_date_shamsi ? `تا ${escapeHtml(t.expires_date_shamsi)}` : "نامحدود"}</span>
+            </div>
+          </div>
+          <div class="flex-gap">
+            <select onchange="adminChangeTeacherPlan('${t.id}', this.value)" style="width:155px; padding:6px 8px; font-size:12px;">
+              ${planOptions}
+            </select>
+            <button type="button" onclick="adminExtendTeacherSub('${t.id}')" class="btn-soft btn-sm">تمدید اشتراک</button>
+            <button type="button" onclick="adminInspectTeacherWorkspace('${t.id}')" class="btn-outline btn-sm">مدیریت کلاس‌ها و دانش‌آموزان</button>
+            <button type="button" onclick="adminToggleTeacherActive('${t.id}', ${!t.is_active})" class="btn-warning btn-sm">${t.is_active ? "تعلیق" : "فعال‌سازی"}</button>
+            ${t.id !== authSession.user.id ? `<button type="button" onclick="adminDeleteTeacher('${t.id}', '${escapeHtml(t.full_name)}')" class="btn-danger btn-sm">حذف</button>` : ""}
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  async function adminChangeTeacherPlan(teacherId, newPlanId) {
+    try {
+      await sbRest(`gb_profiles?id=eq.${teacherId}`, {
+        method: "PATCH",
+        headers: { "Prefer": "return=minimal" },
+        body: JSON.stringify({ plan_id: newPlanId })
+      });
+      await loadSuperAdminDashboard();
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  async function adminExtendTeacherSub(teacherId) {
+    const t = adminDataCache.teachers.find(x => x.id === teacherId);
+    if (!t) return;
+    const input = prompt(`تاریخ پایان اشتراک شمسی برای «${t.full_name}» (مثلاً 1406/03/31 - برای نامحدود خالی بگذارید):`, toLatinDigits(t.expires_date_shamsi || ""));
+    if (input === null) return;
+    const clean = toLatinDigits(input).trim();
+    const expIso = clean ? buildIranIsoTimestamp(clean, "23:59") : null;
+    if (clean && !expIso) { alert("فرمت تاریخ صحیح نیست."); return; }
+
+    try {
+      await sbRest(`gb_profiles?id=eq.${teacherId}`, {
+        method: "PATCH",
+        headers: { "Prefer": "return=minimal" },
+        body: JSON.stringify({
+          expires_date_shamsi: clean || null,
+          expires_at: expIso,
+          is_active: true
+        })
+      });
+      await loadSuperAdminDashboard();
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  async function adminToggleTeacherActive(teacherId, newStatus) {
+    try {
+      await sbRest(`gb_profiles?id=eq.${teacherId}`, {
+        method: "PATCH",
+        headers: { "Prefer": "return=minimal" },
+        body: JSON.stringify({ is_active: newStatus })
+      });
+      await loadSuperAdminDashboard();
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  async function adminDeleteTeacher(teacherId, name) {
+    if (!confirm(`آیا از حذف حساب «${name}» و تمام کلاس‌ها و نمرات او مطمئن هستید؟`)) return;
+    try {
+      await sbRest(`gb_profiles?id=eq.${teacherId}`, { method: "DELETE" });
+      await loadSuperAdminDashboard();
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  // دسترسی مدیر کل به کلاس‌ها، دانش‌آموزان و کدهای ورود هر معلم
+  function adminInspectTeacherWorkspace(teacherId) {
+    const t = adminDataCache.teachers.find(x => x.id === teacherId);
+    if (!t) return;
+    const tClasses = adminDataCache.classes.filter(c => c.teacher_id === teacherId);
+    const tStudents = adminDataCache.students.filter(s => s.teacher_id === teacherId);
+
+    const classesHtml = tClasses.length === 0
+      ? `<div style="font-size:12.5px; color:var(--text-muted);">کلاسی ثبت نشده است.</div>`
+      : tClasses.map(c => `
+          <div class="flex-between" style="padding:8px 10px; border:1px solid var(--border); border-radius:10px; margin-bottom:6px;">
+            <div>
+              <strong>${escapeHtml(c.name)}</strong>
+              <span class="badge badge-indigo ltr" style="margin-right:5px;">کد پورتال: ${escapeHtml(c.portal_code)}</span>
+            </div>
+            <span class="badge ${c.portal_mode === 'hidden' ? 'badge-amber' : 'badge-green'}">${c.portal_mode === 'hidden' ? 'پورتال مخفی' : 'پورتال فعال'}</span>
+          </div>
+        `).join("");
+
+    const studentsHtml = tStudents.length === 0
+      ? `<div style="font-size:12.5px; color:var(--text-muted);">دانش‌آموزی ثبت نشده است.</div>`
+      : tStudents.map(s => `
+          <div class="flex-between" style="padding:7px 10px; border-bottom:1px solid var(--border); font-size:12.5px;">
+            <span>${escapeHtml(s.full_name)}</span>
+            <div class="flex-gap">
+              <span class="badge badge-indigo ltr">کد ورود: ${escapeHtml(s.student_code)}</span>
+              <button type="button" onclick="adminResetStudentCode('${s.id}', '${teacherId}')" class="btn-outline btn-sm" style="padding:3px 7px;">تغییر کد</button>
+            </div>
+          </div>
+        `).join("");
+
+    openGlobalModal(`بررسی پنل معلم: ${t.full_name}`, `
+      <div style="font-size:12.5px; font-weight:700; margin-bottom:6px;">کلاس‌های ثبت‌شده (${tClasses.length}):</div>
+      <div style="margin-bottom:14px;">${classesHtml}</div>
+      <div style="font-size:12.5px; font-weight:700; margin-bottom:6px;">دانش‌آموزان و کدهای ورود (${tStudents.length} نفر):</div>
+      <div style="max-height:36vh; overflow-y:auto; border:1px solid var(--border); border-radius:10px;">${studentsHtml}</div>
+    `);
+  }
+
+  async function adminResetStudentCode(studentId, teacherId) {
+    const newCode = Math.floor(10000 + Math.random() * 90000).toString();
+    try {
+      await sbRest(`gb_students?id=eq.${studentId}`, {
+        method: "PATCH",
+        headers: { "Prefer": "return=minimal" },
+        body: JSON.stringify({ student_code: newCode })
+      });
+      await loadSuperAdminDashboard();
+      adminInspectTeacherWorkspace(teacherId);
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  // مدیریت پلن‌ها و تعیین سقف هر قابلیت
+  function renderAdminPlansList() {
+    const container = document.getElementById("adm-plans-list");
+    container.innerHTML = adminDataCache.plans.map(p => `
+      <div class="card" style="margin-bottom:0;">
+        <div class="flex-between" style="margin-bottom:8px;">
+          <strong style="font-size:16px; color:var(--primary);">${escapeHtml(p.name)}</strong>
+          <button type="button" onclick="openPlanEditorModal('${p.id}')" class="btn-outline btn-sm">ویرایش سقف‌ها</button>
+        </div>
+        <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">${escapeHtml(p.description || "")}</p>
+        <div style="font-size:12.5px; line-height:1.9;">
+          <div>• سقف کلاس‌ها: <b>${p.max_classes} کلاس</b></div>
+          <div>• دانش‌آموز در هر کلاس: <b>${p.max_students_per_class} نفر</b></div>
+          <div>• جلسات در هر کلاس: <b>${p.max_sessions_per_class} جلسه</b></div>
+          <div>• ستون‌های ارزیابی: <b>${p.max_columns_per_class} ستون</b></div>
+          <div>• حضور و غیاب آنلاین: <b>${p.allow_online_attendance ? "فعال" : "غیرفعال"}</b></div>
+          <div>• پروفایل دانش‌آموزان: <b>${p.allow_student_portal ? "فعال" : "غیرفعال"}</b></div>
+          <div>• ورود یکجای نمرات/اسامی: <b>${p.allow_bulk_import ? "فعال" : "غیرفعال"}</b></div>
+          <div>• گزارش تحلیلی و اکسل: <b>${p.allow_export_analytics ? "فعال" : "غیرفعال"}</b></div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function openPlanEditorModal(planId) {
+    const p = planId ? adminDataCache.plans.find(x => x.id === planId) : {
+      name: "", description: "", max_classes: 3, max_students_per_class: 40,
+      max_sessions_per_class: 25, max_columns_per_class: 25,
+      allow_online_attendance: true, allow_student_portal: true, allow_bulk_import: true, allow_export_analytics: true
+    };
+    openGlobalModal(planId ? `ویرایش پلن: ${p.name}` : "تعریف پلن اشتراک جدید", `
+      <div class="grid-2">
+        <div class="field"><label>نام پلن</label><input type="text" id="mp-name" value="${escapeHtml(p.name)}" /></div>
+        <div class="field"><label>توضیح کوتاه</label><input type="text" id="mp-desc" value="${escapeHtml(p.description || "")}" /></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>سقف تعداد کلاس</label><input type="number" id="mp-cls" value="${p.max_classes}" /></div>
+        <div class="field"><label>سقف دانش‌آموز در هر کلاس</label><input type="number" id="mp-stu" value="${p.max_students_per_class}" /></div>
+        <div class="field"><label>سقف جلسات هر کلاس</label><input type="number" id="mp-sess" value="${p.max_sessions_per_class}" /></div>
+        <div class="field"><label>سقف ستون‌های ارزیابی</label><input type="number" id="mp-cols" value="${p.max_columns_per_class}" /></div>
+      </div>
+      <label class="toggle-row" for="mp-att"><span>حضور و غیاب آنلاین با لینک/QR</span><span class="switch-wrap"><input type="checkbox" id="mp-att" ${p.allow_online_attendance ? "checked" : ""} /><span class="switch-slider"></span></span></label>
+      <label class="toggle-row" for="mp-portal"><span>پروفایل و کارنامه آنلاین دانش‌آموزان</span><span class="switch-wrap"><input type="checkbox" id="mp-portal" ${p.allow_student_portal ? "checked" : ""} /><span class="switch-slider"></span></span></label>
+      <label class="toggle-row" for="mp-bulk"><span>ورود و کپی‌پیست یکجای نمرات و اسامی</span><span class="switch-wrap"><input type="checkbox" id="mp-bulk" ${p.allow_bulk_import ? "checked" : ""} /><span class="switch-slider"></span></span></label>
+      <label class="toggle-row" for="mp-exp"><span>گزارش تحلیلی و خروجی اکسل (CSV)</span><span class="switch-wrap"><input type="checkbox" id="mp-exp" ${p.allow_export_analytics ? "checked" : ""} /><span class="switch-slider"></span></span></label>
+      <div class="flex-between" style="margin-top:12px;">
+        <button type="button" onclick="closeGlobalModal()" class="btn-outline">انصراف</button>
+        <button type="button" onclick="savePlanEditor('${planId || ""}')" class="btn-primary">ذخیره پلن</button>
+      </div>
+    `);
+  }
+
+  async function savePlanEditor(planId) {
+    const payload = {
+      name: document.getElementById("mp-name").value.trim(),
+      description: document.getElementById("mp-desc").value.trim() || null,
+      max_classes: parseInt(toLatinDigits(document.getElementById("mp-cls").value), 10) || 2,
+      max_students_per_class: parseInt(toLatinDigits(document.getElementById("mp-stu").value), 10) || 35,
+      max_sessions_per_class: parseInt(toLatinDigits(document.getElementById("mp-sess").value), 10) || 20,
+      max_columns_per_class: parseInt(toLatinDigits(document.getElementById("mp-cols").value), 10) || 20,
+      allow_online_attendance: document.getElementById("mp-att").checked,
+      allow_student_portal: document.getElementById("mp-portal").checked,
+      allow_bulk_import: document.getElementById("mp-bulk").checked,
+      allow_export_analytics: document.getElementById("mp-exp").checked
+    };
+    if (!payload.name) { alert("نام پلن الزامی است."); return; }
+
+    try {
+      if (planId) {
+        await sbRest(`gb_plans?id=eq.${planId}`, {
+          method: "PATCH",
+          headers: { "Prefer": "return=minimal" },
+          body: JSON.stringify(payload)
+        });
+      } else {
+        await sbRest("gb_plans", {
+          method: "POST",
+          headers: { "Prefer": "return=minimal" },
+          body: JSON.stringify(payload)
+        });
+      }
+      closeGlobalModal();
+      await loadSuperAdminDashboard();
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  // اطلاعیه‌ها و امنیت مدیر
+  function renderAdminAnnouncementsList() {
+    const container = document.getElementById("adm-announcements-list");
+    if (adminDataCache.announcements.length === 0) {
+      container.innerHTML = "";
+      return;
+    }
+    container.innerHTML = adminDataCache.announcements.map(a => `
+      <div class="card flex-between">
+        <div>
+          <strong>${escapeHtml(a.title)}</strong>
+          <div style="font-size:12.5px; color:var(--text-secondary);">${escapeHtml(a.body)}</div>
+        </div>
+        <button type="button" onclick="deleteAnnouncement('${a.id}')" class="btn-danger btn-sm">حذف</button>
+      </div>
+    `).join("");
+  }
+
+  async function createAnnouncement() {
+    const title = document.getElementById("adm-ann-title").value.trim();
+    const body = document.getElementById("adm-ann-body").value.trim();
+    if (!title || !body) return;
+    try {
+      await sbRest("gb_announcements", {
+        method: "POST",
+        headers: { "Prefer": "return=minimal" },
+        body: JSON.stringify({ title, body, is_active: true })
+      });
+      document.getElementById("adm-ann-title").value = "";
+      document.getElementById("adm-ann-body").value = "";
+      await loadSuperAdminDashboard();
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  async function deleteAnnouncement(id) {
+    await sbRest(`gb_announcements?id=eq.${id}`, { method: "DELETE" });
+    await loadSuperAdminDashboard();
+  }
+
+  async function updateAdminEmail() {
+    const newEmail = toLatinDigits(document.getElementById("adm-new-email").value).trim();
+    if (!newEmail) return;
+    try {
+      await sbAuthFetch("user", { email: newEmail }, "PUT");
+      document.getElementById("adm-new-email").value = "";
+      alert("درخواست تغییر ایمیل ثبت شد. در صورت فعال بودن تایید ایمیل، صندوق ایمیل جدید را بررسی کنید.");
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  async function updateAdminPassword() {
+    const p1 = document.getElementById("adm-new-pass").value;
+    const p2 = document.getElementById("adm-new-pass2").value;
+    if (p1.length < 6 || p1 !== p2) {
+      alert("رمز عبور جدید باید حداقل 6 کاراکتر باشد و یکسان باشد.");
+      return;
+    }
+    try {
+      await sbAuthFetch("user", { password: p1 }, "PUT");
+      document.getElementById("adm-new-pass").value = "";
+      document.getElementById("adm-new-pass2").value = "";
+      alert("رمز عبور مدیر با موفقیت تغییر یافت.");
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  // ==================== 1-عمومی. حضور و غیاب آنلاین دانش‌آموز ====================
+  let currentAttendToken = null;
+
+  async function initPublicAttendancePage(token) {
+    currentAttendToken = token;
+    const subEl = document.getElementById("pub-att-subtitle");
+    const boxEl = document.getElementById("pub-att-status-box");
+    const formEl = document.getElementById("pub-att-form");
+
+    try {
+      const res = await sbRest("rpc/get_public_session_info", {
+        method: "POST",
+        body: JSON.stringify({ p_token: token })
+      });
+
+      if (!res || !res.ok) {
+        subEl.innerText = "خطا در دسترسی";
+        boxEl.innerHTML = `<div class="alert-box alert-danger">${escapeHtml(res?.error || "لینک نامعتبر است.")}</div>`;
+        return;
+      }
+
+      subEl.innerText = `${res.class_name} — ${res.session_title} (${toLatinDigits(res.session_date)})`;
+
+      if (!res.is_open) {
+        boxEl.innerHTML = `<div class="alert-box alert-warn">مهلت ثبت حضور برای این جلسه به پایان رسیده یا غیرفعال شده است.</div>`;
+        return;
+      }
+
+      const sel = document.getElementById("pub-att-student-select");
+      sel.innerHTML = (res.students || []).map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("");
+      formEl.classList.remove("hidden");
+    } catch (e) {
+      boxEl.innerHTML = `<div class="alert-box alert-danger">${e.message}</div>`;
+    }
+  }
+
+  async function submitPublicAttendance() {
+    const stuId = document.getElementById("pub-att-student-select").value;
+    if (!stuId || !currentAttendToken) return;
+    const btn = document.getElementById("btn-pub-att-submit");
+    btn.disabled = true;
+    btn.innerText = "در حال ثبت حضور...";
+
+    try {
+      const res = await sbRest("rpc/submit_student_attendance", {
+        method: "POST",
+        body: JSON.stringify({ p_token: currentAttendToken, p_student_id: stuId })
+      });
+      if (!res || !res.ok) {
+        alert(res?.error || "خطا در ثبت حضور");
+        btn.disabled = false;
+        btn.innerText = "ثبت حضور من در این جلسه";
+        return;
+      }
+      document.getElementById("pub-att-form").classList.add("hidden");
+      document.getElementById("pub-att-status-box").innerHTML = `<div class="alert-box alert-info" style="text-align:center; font-weight:700;">✓ حضور شما با موفقیت در دفتر نمره معلم ثبت شد!</div>`;
+    } catch (e) {
+      alert(e.message);
+      btn.disabled = false;
+      btn.innerText = "ثبت حضور من در این جلسه";
+    }
+  }
+
+  // ==================== 2-عمومی. پروفایل و کارنامه دانش‌آموز ====================
+  function openPublicPortalFromLogin() {
+    showRootSection("public-portal-section");
+  }
+
+  function exitPublicPortalToAuth() {
+    showRootSection("auth-section");
+  }
+
+  function resetPublicPortalForm() {
+    document.getElementById("pub-portal-dashboard").classList.add("hidden");
+    document.getElementById("pub-portal-login-card").classList.remove("hidden");
+  }
+
+  async function loadPublicStudentPortal() {
+    const pCode = toLatinDigits(document.getElementById("portal-class-code").value).trim();
+    const sName = document.getElementById("portal-stu-name").value.trim();
+    const sCode = toLatinDigits(document.getElementById("portal-stu-code").value).trim();
+
+    if (!pCode || !sName || !sCode) {
+      alert("لطفاً کد کلاس، نام کامل و کد ۵ رقمی خود را وارد کنید.");
+      return;
+    }
+
+    const btn = document.getElementById("btn-load-portal");
+    btn.disabled = true;
+    btn.innerText = "در حال دریافت پروفایل...";
+
+    try {
+      const res = await sbRest("rpc/get_student_public_profile", {
+        method: "POST",
+        body: JSON.stringify({
+          p_portal_code: pCode,
+          p_student_name: sName,
+          p_student_code: sCode
+        })
+      });
+
+      if (!res || !res.ok) {
+        alert(res?.error || "اطلاعات واردشده صحیح نیست.");
+        return;
+      }
+
+      document.getElementById("pub-portal-login-card").classList.add("hidden");
+      document.getElementById("pub-portal-dashboard").classList.remove("hidden");
+
+      document.getElementById("pp-stu-name").innerText = res.student_name;
+      document.getElementById("pp-stu-code").innerText = `کد: ${toLatinDigits(res.student_code)}`;
+      document.getElementById("pp-class-info").innerText = `کلاس: ${res.class_name}${res.subject ? ` (${res.subject})` : ""} | دبیر: ${res.teacher_name}`;
+
+      const isElem = res.education_level === "elementary";
+      const sessions = res.sessions || [];
+      const evals = res.evaluations || [];
+      const weights = res.index_weights || { exam: 50, class_quiz: 40, activity: 10, normalize_missing: true };
+
+      let pCnt = 0, aCnt = 0, lCnt = 0;
+      const attHtml = sessions.map(s => {
+        if (s.status === "present") pCnt++;
+        else if (s.status === "absent") aCnt++;
+        else if (s.status === "late") lCnt++;
+        const stLabels = { present: "حاضر", absent: "غایب", late: "تأخیر", excused: "غیبت موجه" };
+        const stBadges = { present: "badge-green", absent: "badge-red", late: "badge-amber", excused: "badge-blue" };
+        return `
+          <div class="flex-between" style="padding:7px 0; border-bottom:1px solid var(--border); font-size:12.5px;">
+            <span>${escapeHtml(s.title)} <span class="ltr" style="color:var(--text-muted);">(${escapeHtml(s.date)})</span></span>
+            <div class="flex-gap">
+              ${s.class_score !== null && s.class_score !== undefined ? formatCellScoreHtml(s.class_score, s.max_score, isElem) : ""}
+              ${s.status ? `<span class="badge ${stBadges[s.status]}">${stLabels[s.status]}</span>` : `<span style="color:var(--text-muted);">—</span>`}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const evalsHtml = evals.map(e => `
+        <div class="flex-between" style="padding:7px 0; border-bottom:1px solid var(--border); font-size:12.5px;">
+          <div>
+            <strong>${escapeHtml(e.title)}</strong>
+            <span class="ltr" style="color:var(--text-muted); font-size:11px; margin-right:5px;">(${escapeHtml(e.date)})</span>
+          </div>
+          <div>${formatCellScoreHtml(e.score, e.max_score, isElem)}</div>
+        </div>
+      `).join("");
+
+      // محاسبه شاخص ماهانه دانش‌آموز در پورتال عمومی
+      const monthKeys = [...new Set([...sessions.map(s => s.month_key), ...evals.map(e => e.month_key)])].filter(Boolean).sort();
+      const monthlyCards = monthKeys.map(mk => {
+        const mExams = evals.filter(e => e.month_key === mk && e.category === "exam" && e.score !== null && e.score !== undefined);
+        const mActs = evals.filter(e => e.month_key === mk && (e.category === "activity" || e.category === "homework") && e.score !== null && e.score !== undefined);
+        const mQuiz = sessions.filter(s => s.month_key === mk && s.class_score !== null && s.class_score !== undefined);
+
+        const avgOf = (arr, getter) => arr.length ? arr.map(getter).reduce((a, b) => a + b, 0) / arr.length : null;
+        const scaleBase = isElem ? 4 : 20;
+
+        const examAvg = avgOf(mExams, e => isElem ? Number(e.score) : (Number(e.score) / (Number(e.max_score) || scaleBase)) * 20);
+        const quizAvg = avgOf(mQuiz, s => isElem ? Number(s.class_score) : (Number(s.class_score) / (Number(s.max_score) || scaleBase)) * 20);
+        const actAvg = avgOf(mActs, e => isElem ? Number(e.score) : (Number(e.score) / (Number(e.max_score) || scaleBase)) * 20);
+
+        const parts = [
+          { avg: examAvg, w: Number(weights.exam) || 0 },
+          { avg: quizAvg, w: Number(weights.class_quiz) || 0 },
+          { avg: actAvg, w: Number(weights.activity) || 0 }
+        ].filter(p => p.avg !== null && p.w > 0);
+
+        if (parts.length === 0) return "";
+        const totW = parts.reduce((s, p) => s + p.w, 0);
+        const sumW = parts.reduce((s, p) => {
+          const effW = weights.normalize_missing !== false ? (p.w / totW) * 100 : p.w;
+          return s + p.avg * (effW / 100);
+        }, 0);
+        const val = Math.round(sumW * 10) / 10;
+        const pct = Math.round((val / scaleBase) * 100);
+        const lbl = isElem ? DESC_LEVELS[Math.min(4, Math.max(1, Math.round(val)))].label : `${val} از 20`;
+
+        return `
+          <div style="margin-bottom:10px;">
+            <div class="flex-between" style="font-size:12.5px; margin-bottom:3px;">
+              <span>${escapeHtml(formatShamsiMonthTitle(mk))}</span>
+              <strong>${lbl}</strong>
+            </div>
+            <div style="height:9px; background:var(--surface-muted); border-radius:99px; overflow:hidden;">
+              <div style="width:${pct}%; height:100%; background:var(--cat-index);"></div>
+            </div>
+          </div>
+        `;
+      }).filter(Boolean).join("");
+
+      const monthlySectionHtml = monthlyCards
+        ? `<div class="card"><h3 style="margin-bottom:10px;">شاخص عملکرد ماهانه من</h3>${monthlyCards}</div>`
+        : "";
+
+      const noteHtml = res.teacher_notes
+        ? `<div class="alert-box alert-info" style="margin-bottom:14px;"><strong>یادداشت معلم:</strong> ${escapeHtml(res.teacher_notes)}</div>`
+        : "";
+
+      document.getElementById("pub-portal-content").innerHTML = `
+        ${noteHtml}
+        ${monthlySectionHtml}
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-bottom:10px;">نمرات آزمون‌ها و فعالیت‌ها</h3>
+            ${evalsHtml || `<div style="font-size:12.5px; color:var(--text-muted);">نمره‌ای ثبت نشده است.</div>`}
+          </div>
+          <div class="card">
+            <div class="flex-between" style="margin-bottom:10px;">
+              <h3 style="margin:0;">سابقه جلسات و حضور</h3>
+              <div class="flex-gap">
+                <span class="badge badge-green">حاضر: ${pCnt}</span>
+                <span class="badge badge-red">غایب: ${aCnt}</span>
+                <span class="badge badge-amber">تأخیر: ${lCnt}</span>
+              </div>
+            </div>
+            ${attHtml || `<div style="font-size:12.5px; color:var(--text-muted);">جلسه‌ای ثبت نشده است.</div>`}
+          </div>
+        </div>
+      `;
+    } catch (e) {
+      alert("خطا در دریافت پروفایل: " + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.innerText = "مشاهده پروفایل و نمرات من";
+    }
+  }
+
+  // ==================== کنترل پنجره سراسری ====================
+  function openGlobalModal(title, bodyHtml) {
+    document.getElementById("modal-title").innerText = title;
+    document.getElementById("modal-body").innerHTML = bodyHtml;
+    document.getElementById("global-modal").classList.remove("hidden");
+  }
+
+  function closeGlobalModal() {
+    document.getElementById("global-modal").classList.add("hidden");
+    document.getElementById("modal-body").innerHTML = "";
+  }
+</script>
+</body>
+</html>
